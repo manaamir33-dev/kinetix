@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KINETIX — Engineering the perfect flow</title>
 <meta name="description" content="KINETIX is an HVAC engineering contractor in Cairo: concealed air conditioning, ductwork, ventilation and kitchen extraction, studied before they are priced and tested before they are handed over.">
-<meta name="claude:search" content="KINETIX HVAC engineering contractor Cairo concealed air conditioning ductwork ventilation kitchen extraction VRF chillers products catalogue RFQ">
 <link rel="icon" href="img/emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -17,6 +16,7 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--tx);font:400 16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{width:min(var(--w),100% - 2*var(--gx));margin-inline:auto}
 .sec{padding:clamp(48px,6.5vw,96px) 0}
@@ -60,7 +60,7 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .lg img{width:42px;height:42px}
 .lg svg{height:19px;width:auto;color:var(--ink)}
 .nv{display:flex;gap:4px}
-.nv a{padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .3s}
+.nv a{padding:12px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .3s}
 .nv a:hover{background:rgba(16,17,19,.06)}
 .ha{display:flex;align-items:center;gap:10px}
 .rq{width:48px;height:48px;border-radius:50%;border:1px solid rgba(16,17,19,.16);background:#fff;color:var(--ink)}
@@ -73,18 +73,21 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .mn{display:none;position:fixed;inset:74px 14px auto 14px;z-index:59;background:#fff;border-radius:var(--r);padding:14px;box-shadow:0 30px 60px -20px rgba(16,17,19,.3)}
 .mn.on{display:block}
 .mn a{display:block;padding:14px 16px;border-radius:16px;font-size:17px;font-weight:500}
+.mn .mnc{display:flex;gap:10px;padding:12px 4px 4px;flex-wrap:wrap}.mn .mnc a{display:inline-flex;padding:0 6px 0 22px;font-size:15px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mn a:hover{background:var(--bg)}
 /* hero */
 .hero{padding:clamp(120px,14vw,168px) 0 0}
 .hg{display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(28px,4vw,64px);align-items:center}
 .hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+@media(max-width:560px){.hb .pill{flex:1 1 auto;justify-content:space-between}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;padding-top:26px;border-top:1px solid var(--ln)}
 .stats b{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1}
 .stats span{display:block;font-size:12.5px;color:var(--mu);margin-top:8px;line-height:1.35}
 .hm{position:relative}
 .mzw{position:relative;aspect-ratio:4/3.35;border-radius:var(--r) var(--r) var(--r) var(--R);overflow:hidden;background:#0c0d0e;transform:translateZ(0)}
 .mzw canvas{position:absolute;inset:0;width:100%;height:100%}
-.hk{position:absolute;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 12px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font-size:13px;font-weight:500;backdrop-filter:blur(8px);transition:opacity .4s,transform .4s}
+.hk{position:absolute;left:calc(var(--R)*.5);bottom:18px;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 12px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font-size:13px;font-weight:500;backdrop-filter:blur(8px);transition:opacity .4s,transform .4s}
 .hk::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
 .hk.f{opacity:0;transform:translateY(6px)}
 .hn{position:absolute;right:18px;bottom:18px;display:flex;align-items:center;gap:10px}
@@ -99,7 +102,7 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .sect{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(28px,3.5vw,48px)}
 .sect>span{font-size:13px;color:var(--mu);margin-right:8px}
 /* categories */
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}.cat{min-width:0}
 .cat{background:#fff;border-radius:var(--r);padding:12px 12px 18px;display:flex;flex-direction:column;gap:10px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;position:relative}
 .cat:hover{transform:translateY(-5px);box-shadow:0 34px 60px -34px rgba(16,17,19,.35)}
 .cat .pt{border-radius:18px;background:#F4F4F1;aspect-ratio:3/2}
@@ -116,7 +119,7 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .cat.rfqc h3 em{font-style:normal;font-weight:300;color:rgba(255,255,255,.65)}
 .cat.rfqc p{color:rgba(255,255,255,.7);margin:10px 0 18px}
 /* services */
-.scr{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:40px 0 8px;margin:0 calc(-1*var(--gx));padding-inline:var(--gx)}
+.scr{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gx);scrollbar-width:none;padding:40px 0 8px;margin:0 calc(-1*var(--gx));padding-inline:var(--gx)}
 .scr::-webkit-scrollbar{display:none}
 .sv{flex:0 0 clamp(250px,24vw,320px);scroll-snap-align:start;cursor:pointer}
 .sv .im{aspect-ratio:4/4.6;overflow:hidden;border-radius:var(--r) var(--r) var(--r) 96px;position:relative;background:#ddd}
@@ -124,7 +127,7 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .sv:hover .im img{transform:scale(1.06)}
 .sv .n{position:absolute;left:14px;top:14px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center}
 .sv h3{font-size:18px;font-weight:600;margin:16px 6px 0;letter-spacing:-.01em}
-.sv p{font-size:13.5px;color:var(--mu);margin:6px 6px 0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sv p{font-size:13.5px;color:var(--mu);margin:6px 6px 0;line-height:1.5}
 .sv .x{display:flex;align-items:center;gap:10px;margin:14px 6px 0;font-size:13.5px;font-weight:500}
 .sv .x i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(16,17,19,.16);display:grid;place-items:center;transition:transform .45s,background .3s,color .3s,border-color .3s}
 .sv .x svg{width:13px;height:13px}
@@ -139,6 +142,7 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .pjc .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,19,0) 40%,rgba(16,17,19,.85))}
 .pjc .tg{position:absolute;left:16px;top:16px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center}
 .pjc .tx{position:absolute;left:22px;right:80px;bottom:20px}
+.pjc:nth-child(1) .tx,.pjc:nth-child(1) ul{left:calc(var(--R)*.5)}
 .pjc h3{font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.02em}
 .pjc .tx span{display:block;font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
 .pjc .x{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
@@ -186,11 +190,11 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .cl .ad{display:block;font-size:14px;color:rgba(242,242,240,.6);margin-top:6px}
 .cf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cf input,.cf textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:15px 18px;color:#fff;font:inherit;font-size:15px;transition:border-color .3s,background .3s}
-.cf input:focus,.cf textarea:focus{outline:0;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+.cf input:focus,.cf textarea:focus{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.1)}
 .cf input::placeholder,.cf textarea::placeholder{color:rgba(242,242,240,.5)}
-.cf textarea{grid-column:1/-1;min-height:120px;resize:vertical}
-.cf label.file{grid-column:1/-1;display:flex;align-items:center;gap:12px;border:1px dashed rgba(255,255,255,.3);border-radius:18px;padding:14px 18px;font-size:14px;color:rgba(242,242,240,.7);cursor:pointer}
-.cf label.file input{display:none}
+.cf textarea{min-height:120px;resize:vertical}
+.cf label{display:block}.cf label.wide{grid-column:1/-1}
+.cf .file{grid-column:1/-1;font-size:13.5px;color:rgba(242,242,240,.65);line-height:1.55;padding:2px 4px}
 .cf .bt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 /* footer */
 .ft{padding:40px 0 110px}
@@ -225,19 +229,20 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .dws b{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em}
 .dws span{font-size:12.5px;color:rgba(242,242,240,.65)}
 /* responsive */
-@media(max-width:1040px){.dwp{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.dg{grid-template-columns:repeat(3,1fr)}.why,.ct,.qb{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:860px){.hg{grid-template-columns:1fr}.hero{padding-top:104px}.nv{display:none}.bg{display:grid}.hd .pill{display:none}.pj{grid-template-columns:1fr}.pjc:nth-child(4){border-top-right-radius:var(--r)}.pjc:nth-child(1){border-bottom-left-radius:var(--R)}.dg{grid-template-columns:1fr 1fr}.cf{grid-template-columns:1fr}.qi{aspect-ratio:4/3}.sv{flex-basis:78vw}.mzw{aspect-ratio:4/3.6}h2{max-width:none}}
-@media(max-width:560px){.cats{grid-template-columns:1fr 1fr;gap:10px}.cat{padding:8px 8px 12px;gap:8px}.cat p{display:none}.cat h3{font-size:14.5px;margin:4px 4px 0}.cat .x{margin:auto 4px 0;padding-top:6px}.cat .x i{width:32px;height:32px}.cat .x span{font-size:12px}.cat.rfqc{grid-column:1/-1;padding:22px 20px}.cat.rfqc p{display:block}.dg{grid-template-columns:1fr}.stats{gap:14px}.hn .ab{display:none}.cnt .bar{display:none}.hk{max-width:calc(100% - 120px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:42px;padding-left:28px}.hk::before{position:absolute;left:12px;top:17px}}
+@media(max-width:1040px){.dwp{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.dg{grid-template-columns:repeat(3,1fr)}.why,.ct,.qb{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.hero{padding-top:104px}.nv{display:none}.bg{display:grid}.hd .pill{display:none}.sect{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gx));padding-inline:var(--gx);scroll-padding-inline:var(--gx)}.sect::-webkit-scrollbar{display:none}.sect>*{flex:none}.chip{height:44px}.pj{grid-template-columns:1fr}.pjc:nth-child(4){border-top-right-radius:var(--r)}.pjc:nth-child(1){border-bottom-left-radius:var(--R)}.dg{grid-template-columns:1fr 1fr}.cf{grid-template-columns:1fr}.qi{aspect-ratio:4/3}.sv{flex-basis:78vw}.mzw{aspect-ratio:4/3.6}h2{max-width:none}}
+@media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat{padding:8px 8px 12px;gap:8px}.cat p{display:none}.cat h3{font-size:14.5px;margin:4px 4px 0}.cat .x{margin:auto 4px 0;padding-top:6px}.cat .x i{width:32px;height:32px}.cat .x span{font-size:12px}.cat.rfqc{padding:22px 20px}.cat.rfqc p{display:block}.dg{grid-template-columns:1fr}.stats{gap:14px}.hn .ab{display:none}.cnt .bar{display:none}.hk{max-width:calc(100% - 140px);left:calc(var(--R)*.42)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gs .rv{opacity:1;transform:none}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"KINETIX","slogan":"Engineering the perfect flow","description":"HVAC engineering contractor in Cairo: concealed air conditioning, ductwork, ventilation and kitchen extraction, with an in-house sheet-metal workshop.","url":"https://manaamir33-dev.github.io/kinetix/","logo":"https://manaamir33-dev.github.io/kinetix/img/emblem.png","areaServed":"Greater Cairo, Egypt","knowsAbout":["HVAC","ductwork fabrication","concealed air conditioning","ventilation","kitchen extraction"]}</script>
 </head>
 <body>
 <header class="hd" id="hd"><div class="wrap">
  <a class="lg" href="#top" aria-label="KINETIX home"><img src="img/emblem.png" alt="" width="42" height="42"><svg id="wm" viewBox="10.6 19.4 686.6 118" aria-hidden="true"></svg></a>
- <nav class="nv" aria-label="Main"><a href="#products">Products</a><a href="ductwork.html">Ductwork</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
- <div class="ha"><a class="rq ab" href="products.html#rfq" aria-label="RFQ list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><b>0</b></a><a class="pill r s" href="#contact">Send drawings<i></i></a><button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><span></span></button></div>
+ <nav class="nv" aria-label="Main"><a href="#services">Services</a><a href="products.html">Catalogue</a><a href="ductwork.html">Ductwork</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
+ <div class="ha"><a class="rq ab" href="products.html#rfq" aria-label="RFQ list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><b>0</b></a><a class="pill r s" href="#contact">Send drawings<i></i></a><button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><span></span></button></div>
 </div></header>
-<div class="mn" id="mn"><a href="#products">Products</a><a href="products.html">Full catalogue</a><a href="ductwork.html">Ductwork</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#chairman">Chairman</a><a href="#contact">Contact</a></div>
+<div class="mn" id="mn"><a href="#services">Services</a><a href="products.html">Catalogue</a><a href="ductwork.html">Ductwork</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a><div class="mnc"><a class="pill r" href="#contact">Send drawings<i></i></a><a class="pill o" href="https://wa.me/201000000000" target="_blank" rel="noopener">WhatsApp<i></i></a></div></div>
 
 <main id="top">
 <section class="hero"><div class="wrap">
@@ -247,34 +252,34 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
    <h1>Engineering <em>the air inside.</em></h1>
    <p class="lead">Concealed air conditioning, ductwork and ventilation for Greater Cairo's developments. Studied before they are priced, tested before they are handed over.</p>
    <div class="hb"><a class="pill r" href="#contact">Send us your drawings<i></i></a><a class="pill o" href="https://wa.me/201000000000" target="_blank" rel="noopener">WhatsApp<i></i></a></div>
-   <div class="stats" id="stats"><div><b data-n="11000" data-s="+">0</b><span>installations delivered</span></div><div><b data-n="12" data-s="+">0</b><span>years in the field</span></div><div><b data-n="71">0</b><span>developments served</span></div><div><b data-n="10" data-s=" yrs">0</b><span>workmanship warranty on ductwork</span></div></div>
+   <div class="stats" id="stats"><div><b data-n="11000" data-s="+">0</b><span>installations delivered</span></div><div><b data-n="12" data-s="+">0</b><span>years in the field</span></div><div><b data-n="71">0</b><span>developments served</span></div><div><b data-n="10" data-s=" yrs">0</b><span>workmanship warranty, up to</span></div></div>
   </div>
   <div class="hm">
-   <div class="mzw"><canvas id="mz" aria-hidden="true"></canvas><span class="hk" id="hk">Ductwork, hung before the ceiling closes</span>
+   <div class="mzw"><canvas id="mz" aria-hidden="true"></canvas><span class="hk" id="hk">Ductwork above the ceiling</span>
     <div class="hn"><span class="cnt"><b id="cn">01</b><span>/ 03</span><span class="bar"><i id="bar"></i></span></span><button class="ab" id="pv" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="ab" id="nx" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
    </div>
   </div>
  </div>
- <div class="sect rv"><span>Where we work</span><a class="chip" href="#projects">Malls and retail</a><a class="chip" href="#projects">Offices and business districts</a><a class="chip" href="#projects">Residential communities</a><a class="chip" href="#services" data-sv="3">Restaurants and kitchens</a><a class="chip" href="#services" data-sv="5">Factories and warehouses</a></div>
+ <div class="sect rv"><span>Where we work</span><button type="button" class="chip" data-sc="0">Malls and retail</button><button type="button" class="chip" data-sc="1">Offices and business districts</button><button type="button" class="chip" data-sc="2">Residential communities</button><button type="button" class="chip" data-sc="3">Restaurants and kitchens</button><button type="button" class="chip" data-sc="4">Factories and warehouses</button></div>
 </div></section>
 
-<section class="sec" id="products"><div class="wrap">
- <div class="sh rv"><div><span class="lab">Products</span><h2>Every part of the system, <em>by category.</em></h2></div><a class="pill o" href="products.html">Full catalogue · <span id="pcount">75</span> products<i></i></a></div>
+<section class="sec" id="services"><div class="wrap">
+ <div class="sh rv"><div><span class="lab">Services</span><h2>One partner, <em>seven services.</em></h2></div><div class="arr"><button class="ab" id="sp" aria-label="Scroll back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="ab" id="sn" aria-label="Scroll forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+ <div class="scr" id="scr"></div>
+</div></section>
+
+<section class="sec" id="products" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><span class="lab">Products</span><h2>Seven families, <em>one supplier.</em></h2></div><a class="pill o" href="products.html"><span>Full catalogue · <b id="pcount">75</b> products</span><i></i></a></div>
  <div class="cats" id="cats"></div>
 </div></section>
 
 <section class="sec" id="ductwork" style="padding-top:0"><div class="wrap"><div class="dwp dark rv">
  <div class="dwt"><span class="lab">Fabricated in-house</span><h2>Our own sheet-metal <em>workshop.</em></h2><p class="lead">Rectangular, round, lined, double-wall and black steel ductwork, cut and formed on our own lines to SMACNA and DW/144, with every fitting and joint the run needs. Check the gauge and joint for any duct size, or estimate the sheet a piece takes.</p>
-  <div class="hb"><a class="pill w" href="ductwork.html">Ductwork engineering<i></i></a><a class="pill g" href="ductwork.html#tool">Construction schedule tool<i></i></a></div>
-  <div class="dws"><div><b>150 t</b><span>per month</span></div><div><b>25+</b><span>machines</span></div><div><b>4</b><span>pressure classes</span></div></div>
+  <div class="hb"><a class="pill w" href="ductwork.html">Ductwork engineering<i></i></a><a class="pill g" href="ductwork.html#tool">Gauge and joint finder<i></i></a></div>
+  <div class="dws"><div><b>150 t</b><span>per month</span></div><div><b>25+</b><span>machines</span></div><div><b>3</b><span>pressure classes</span></div></div>
  </div>
- <div class="dwi"><img src="img/family.jpg" alt="Galvanised duct sections in the KINETIX workshop" loading="lazy"></div>
+ <div class="dwi"><img src="img/shop.jpg" alt="Galvanised duct sections in the KINETIX workshop" loading="lazy"></div>
 </div></div></section>
-
-<section class="sec" id="services" style="padding-top:0"><div class="wrap">
- <div class="sh rv"><div><span class="lab">Services</span><h2>One partner, <em>seven services.</em></h2></div><div class="arr"><button class="ab" id="sp" aria-label="Scroll back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="ab" id="sn" aria-label="Scroll forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
- <div class="scr" id="scr"></div>
-</div></section>
 
 <section class="sec" id="projects" style="padding-top:0"><div class="wrap">
  <div class="sh rv"><div><span class="lab">Projects</span><h2>71 developments, <em>Greater Cairo.</em></h2></div><button class="pill o" id="dall">Explore all 71<i></i></button></div>
@@ -286,7 +291,7 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
  <div class="wl"><span class="lab">Why KINETIX</span><h2>What stands <em>behind the work.</em></h2>
   <ol class="pts">
    <li><i>01</i><div><b>The study comes first</b><span>No price and no product before the calculations. It is the reason our systems still work years later.</span></div></li>
-   <li><i>02</i><div><b>Twelve years in the same buildings</b><span>Concealed systems, ductwork and ventilation across Greater Cairo's developments, still running on the first installation.</span></div></li>
+   <li><i>02</i><div><b>Installed twelve years ago, still running</b><span>Concealed systems, ductwork and ventilation across Greater Cairo's developments, still running on the first installation.</span></div></li>
    <li><i>03</i><div><b>On time, without compromise</b><span>We commit to the dates we agree, and we do not buy speed with quality.</span></div></li>
   </ol>
  </div>
@@ -294,22 +299,22 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
   <div class="wn"><b>1–5<small>years</small></b><span>Air conditioning units. Five years on Carrier; by brand and model for others.</span></div>
   <div class="wn"><b>1–3<small>years</small></b><span>Exhaust fans, by manufacturer and model.</span></div>
   <div class="wn"><b>5–10<small>years</small></b><span>Ductwork and installation. Our workmanship, stated in the contract.</span></div>
-  <p class="eq">Equipment is selected per project: Carrier, Midea, LG and Sharp units, with fans and blowers from German, Spanish, Turkish and Chinese manufacturers, matched to the duty point of each system.</p>
+  <p class="eq">Equipment is selected per project: Carrier, Midea, LG and Sharp units, with fans and blowers from European and Turkish manufacturers, matched to the duty point of each system.</p>
  </div>
 </div></div></section>
 
 <section class="sec" id="chairman" style="padding-top:0"><div class="wrap qb rv">
  <div class="qi"><img src="img/chair.jpg" alt="" loading="lazy"></div>
- <div class="qt"><span class="lab">A word from the chairman</span><h2>The most important system in a building <em>is the one nobody sees.</em></h2><p>A good system is studied properly, sized correctly and installed with care. Everything else follows from that, and nothing replaces it. Our responsibility does not end at handover; it runs for the life of the installation, and every contract we sign is written around that.</p><div class="who"><div><b>[Chairman name]</b><span>Chairman, KINETIX</span></div></div></div>
+ <div class="qt"><span class="lab">A word from the chairman</span><h2>The most important system in a building <em>is the one nobody sees.</em></h2><p>A good system is studied properly, sized correctly and installed with care. Everything else follows from that, and nothing replaces it. Our responsibility does not end at handover; it runs for the life of the installation, and every contract we sign is written around that.</p><div class="who"><div><b>The Chairman</b><span>KINETIX</span></div></div></div>
 </div></section>
 
 <section class="sec" id="contact" style="padding-top:0"><div class="wrap"><div class="ct dark rv">
- <div class="cl"><span class="lab">Contact</span><h2>Send us <em>your drawings.</em></h2><p class="lead">A plan, a BOQ or a photo of the space is enough to start. We reply with our questions, then a priced technical offer.</p><a class="pill w" href="https://wa.me/201000000000" target="_blank" rel="noopener">WhatsApp<i></i></a><a class="ml" href="mailto:info@yourdomain.com">info@yourdomain.com</a><span class="ad">[Head office address]</span></div>
+ <div class="cl"><span class="lab">Contact</span><h2>Send us <em>your drawings.</em></h2><p class="lead">A plan, a BOQ or a photo of the space is enough to start. We reply with our questions, then a priced technical offer.</p><a class="pill w" href="https://wa.me/201000000000" target="_blank" rel="noopener">WhatsApp<i></i></a><a class="ml" href="mailto:info@kinetix-eg.com">info@kinetix-eg.com</a><a class="ml" href="tel:+201000000000" style="margin-top:8px">+20 100 000 0000</a><span class="ad">New Cairo, Egypt</span></div>
  <form class="cf" id="cf" novalidate>
-  <input id="f_name" placeholder="Your name" autocomplete="name"><input id="f_co" placeholder="Company or project" autocomplete="organization">
-  <input id="f_ph" placeholder="Phone" type="tel" autocomplete="tel"><input id="f_em" placeholder="Email" type="email" autocomplete="email">
-  <textarea id="f_msg" placeholder="What is the building, and what do you need?"></textarea>
-  <label class="file"><span>Attach drawings or a BOQ (PDF, DWG, images)</span><input type="file" id="f_file" multiple></label>
+  <label><span class="vh">Your name</span><input id="f_name" placeholder="Your name" autocomplete="name"></label><label><span class="vh">Company or project</span><input id="f_co" placeholder="Company or project" autocomplete="organization"></label>
+  <label><span class="vh">Phone</span><input id="f_ph" placeholder="Phone" type="tel" autocomplete="tel"></label><label><span class="vh">Email</span><input id="f_em" placeholder="Email" type="email" autocomplete="email"></label>
+  <label class="wide"><span class="vh">Message</span><textarea id="f_msg" placeholder="What is the building, and what do you need?"></textarea></label>
+  <p class="file">Drawings, a BOQ or photos of the space: attach them in WhatsApp once the message opens, or reply to our email with the files.</p>
   <div class="bt"><button type="button" class="pill r" data-via="wa">Send via WhatsApp<i></i></button><button type="button" class="pill g" data-via="mail">Send by email<i></i></button></div>
  </form>
 </div></div></section>
@@ -317,8 +322,8 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 
 <footer class="ft"><div class="wrap">
  <a class="lg" href="#top"><img src="img/emblem.png" alt="" width="42" height="42"><svg id="wm2" viewBox="10.6 19.4 686.6 118" aria-hidden="true"></svg></a>
- <nav aria-label="Footer"><a href="#products">Products</a><a href="products.html">Catalogue</a><a href="ductwork.html">Ductwork</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
- <small>© KINETIX · Engineering the perfect flow</small>
+ <nav aria-label="Footer"><a href="#services">Services</a><a href="products.html">Catalogue</a><a href="ductwork.html">Ductwork</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
+ <small>© 2027 KINETIX · New Cairo, Egypt · <a href="https://wa.me/201000000000" target="_blank" rel="noopener">+20 100 000 0000</a></small>
 </div></footer>
 <a class="wa" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg></a>
 
@@ -331,11 +336,11 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 (()=>{
-const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,NOAN=location.search.indexOf('noan')>-1;
 const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const SV=[['Design and consultancy','Load calculations, airflow studies and a technical opinion before anything is priced. When a consultant’s design exists, we build from it and review it with our own engineers.','img/plan.jpg',['Load calculations','Duct sizing','Drawing review','Value engineering']],
 ['Concealed air conditioning','Ducted systems that sit above the ceiling and cool through grilles only. The room stays clean, the noise stays low.','img/ceiling.jpg',['Ducted units','Supply and return','Controls','Balancing']],
-['Ductwork','Fabricated to the study, installed to the drawing, insulated where it matters and leak tested before anyone sees a grille.','img/family.jpg',['Galvanised steel','Pre-insulated','Dampers','Leak testing']],
+['Ductwork','Fabricated to the study, installed to the drawing, insulated where it matters and leak tested before anyone sees a grille.','img/hero.jpg',['Galvanised steel','Pre-insulated','Dampers','Leak testing']],
 ['Ventilation and exhaust','Fresh air in. Heat, steam, fumes and smoke out, sized for the space and what happens in it.','img/chef.jpg',['Kitchen extraction','Car park exhaust','Industrial fume','Fresh air']],
 ['VRF systems','Many zones, one outdoor plant. Each space on its own schedule, and the system only works as hard as the building needs.','img/mall.jpg',['Outdoor and indoor units','Refrigerant piping','Zone controls','BMS integration']],
 ['Chillers and chilled water','Central plant, piping and the air side for the largest facilities, commissioned as one system.','img/factory.jpg',['Chillers and pumps','Chilled water piping','AHUs and FCUs','Commissioning']],
@@ -347,40 +352,42 @@ const DIR={'Commercial':['Arkan Plaza','Cairo Festival City Mall','Point 90 Mall
 '6th of October and Sheikh Zayed':['O West','Palm Hills October','Badya','Sun Capital','Grand Heights','Mountain View iCity','Zayed Heights','Allegria Residences','Cairo Gate','Mountain View Chillout Park','Dreamland Extensions','October Plaza','Jedar','Kenzy October'],
 'Madinaty, El Shorouk and El Obour':['Madinaty','El Rehab','Taj Sultan','El Borouj','El Borouj Al Patio','Wasel El Shorouk','Maadi View','Dar Misr','Amorada Park View','Rawdat El Obour','Gardenia City','Garden Home','Green 5','Ashgar Darna','Ashgar Heights']};
 const FAMREP={dw:'rect-duct',fn:'inline-fan',ao:'ceiling-diffuser',dl:'fsd',in:'glass-wool',eq:'ducted-unit',hs:'kitchen-hood'};
+const SB=['Load calculations and airflow studies before anything is priced.','Ducted units above the ceiling; the room sees only grilles.','Fabricated to the study and leak tested before a grille goes on.','Fresh air in; heat, steam, fumes and smoke out.','One outdoor unit, many indoor units, each floor on its own control.','Central cooling for large buildings, with the piping that carries it.','Scheduled visits, and a response when something stops.'];
+const SECT=[['Malls and retail','Concealed air conditioning for the tenant units, extraction for the food court and ventilation for everything the visitor never sees.','img/lm1.jpg',['Concealed units','Kitchen extraction','Smoke control','Jet fans']],['Offices and business districts','VRF and concealed systems floor by floor, fresh air to every desk and exhaust from the service areas.','img/lm3.jpg',['VRF systems','Fresh air boxes','Slot diffusers','Sound attenuators']],['Residential communities','Ducted units and exhaust to every apartment and villa, sized per plan and installed before the ceilings close.','img/lm4.jpg',['Ducted units','Kitchen and bathroom exhaust','Grilles and diffusers','Ductwork']],['Restaurants and kitchens','Stainless hoods and welded black steel exhaust sized for the menu, with the fresh air that keeps the dining room comfortable.','img/hero3.jpg',['Kitchen hoods','Black steel duct','Kitchen exhaust fans','Fresh air']],['Factories and warehouses','Ventilation, fume extraction and chilled water for production halls, with the spiral ductwork and axial fans that move the volume.','img/factory.jpg',['Axial and roof fans','Spiral duct','Chilled water','Sand-trap louvers']]];
 // ---- categories
 const cats=$('#cats');$('#pcount').textContent=window.KX_P.length;
 window.KX_FAM.forEach(([id,name,desc])=>{const n=window.KX_P.filter(p=>p.f===id).length,p=window.KX_byId[FAMREP[id]];const a=document.createElement('a');a.className='cat rv';a.href='products.html#f='+id;a.innerHTML=window.KX_tile(p)+`<h3>${name}</h3><p>${desc}</p><div class="x"><span>${n} products</span><i>${AR}</i></div>`;cats.appendChild(a)});
 const rc=document.createElement('a');rc.className='cat rfqc rv';rc.href='products.html#rfq';rc.innerHTML=`<h3>Need a quote? <em>Build an RFQ list.</em></h3><p>Add any products with quantities and send the whole list in one WhatsApp message or email.</p><a class="pill w s" href="products.html#rfq">Open the catalogue<i>${AR}</i></a>`;cats.appendChild(rc);
 // ---- services
 const scr=$('#scr');
-SV.forEach((s,i)=>{const d=document.createElement('article');d.className='sv rv';d.tabIndex=0;d.setAttribute('role','button');d.innerHTML=`<div class="im"><img src="${s[2].replace('.jpg','_m.jpg')}" alt="" loading="lazy"><span class="n">0${i+1}</span></div><h3>${s[0]}</h3><p>${s[1]}</p><div class="x">Explore<i>${AR}</i></div>`;d.addEventListener('click',()=>openSv(i));d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSv(i)}});scr.appendChild(d)});
+SV.forEach((s,i)=>{const d=document.createElement('article');d.className='sv rv';d.tabIndex=0;d.setAttribute('role','button');d.innerHTML=`<div class="im"><img src="${s[2].replace('.jpg','_m.jpg')}" srcset="${s[2].replace('.jpg','_m.jpg')} 800w, ${s[2]} 1400w" sizes="(max-width:860px) 78vw, 320px" alt="" loading="lazy"><span class="n">0${i+1}</span></div><h3>${s[0]}</h3><p>${SB[i]}</p><div class="x">Explore<i>${AR}</i></div>`;d.addEventListener('click',()=>openSv(i));d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSv(i)}});scr.appendChild(d)});
 $('#sp').addEventListener('click',()=>scr.scrollBy({left:-scr.clientWidth*.8,behavior:'smooth'}));$('#sn').addEventListener('click',()=>scr.scrollBy({left:scr.clientWidth*.8,behavior:'smooth'}));
 const svd=$('#svd');
-function openSv(i){const s=SV[i];$('#svc').innerHTML=`<div class="im"><img src="${s[2]}" alt=""></div><span class="lab" style="margin-top:22px">Service 0${i+1}</span><h2>${s[0]}</h2><p>${s[1]}</p><div class="tg">${s[3].map(t=>`<span>${t}</span>`).join('')}</div><a class="pill r" href="#contact" data-x>Send us your drawings<i>${AR}</i></a>`;svd.classList.add('on');svd.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function openPanel(img,lab,title,text,tags){$('#svc').innerHTML=`<div class="im"><img src="${img}" alt=""></div><span class="lab" style="margin-top:22px">${lab}</span><h2>${title}</h2><p>${text}</p><div class="tg">${tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="pill r" href="#contact" data-x>Send us your drawings<i>${AR}</i></a>`;svd.classList.add('on');svd.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function openSv(i){const s=SV[i];openPanel(s[2],'Service 0'+(i+1),s[0],s[1],s[3])}
+document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const c=SECT[+b.dataset.sc];openPanel(c[2],'Where we work',c[0],c[1],c[3])}));
 function closeSv(){svd.classList.remove('on');svd.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 svd.addEventListener('click',e=>{if(e.target.closest('[data-x]'))closeSv()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSv()});
-document.querySelectorAll('[data-sv]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openSv(+a.dataset.sv)}));
 // ---- projects
 const pj=$('#pj'),TYPE=['Retail','Mixed use','Business district','Residential'];
-CS.forEach((c,i)=>{const d=document.createElement('article');d.className='pjc rv';d.tabIndex=0;d.innerHTML=`<img src="${c[2]}" alt="" loading="lazy"><div class="ov"></div><span class="tg">${TYPE[i]}</span><div class="tx"><h3>${c[0]}</h3><span>${c[1]}</span></div><ul>${c[3].map(t=>`<li>${t}</li>`).join('')}</ul><span class="x">${AR}</span>`;d.addEventListener('click',()=>{document.querySelectorAll('.pjc.on').forEach(o=>o!==d&&o.classList.remove('on'));d.classList.toggle('on')});d.addEventListener('keydown',e=>{if(e.key==='Enter'){d.classList.toggle('on')}});pj.appendChild(d)});
+CS.forEach((c,i)=>{const d=document.createElement('article');d.className='pjc rv';d.tabIndex=0;d.innerHTML=`<img src="${c[2]}" srcset="${c[2].replace('.jpg','_m.jpg')} 800w, ${c[2]} 1400w" sizes="(max-width:860px) 92vw, 610px" alt="" loading="lazy"><div class="ov"></div><span class="tg">${TYPE[i]}</span><div class="tx"><h3>${c[0]}</h3><span>${c[1]}</span></div><ul>${c[3].map(t=>`<li>${t}</li>`).join('')}</ul><span class="x">${AR}</span>`;d.addEventListener('click',()=>{document.querySelectorAll('.pjc.on').forEach(o=>o!==d&&o.classList.remove('on'));d.classList.toggle('on')});d.addEventListener('keydown',e=>{if(e.key==='Enter'){d.classList.toggle('on')}});pj.appendChild(d)});
 const dg=$('#dg');Object.entries(DIR).forEach(([k,v])=>{const d=document.createElement('div');d.innerHTML=`<h4><b>${v.length}</b>${k}</h4><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul>`;dg.appendChild(d)});
 const dall=$('#dall'),dir=$('#dir');dall.addEventListener('click',()=>{const on=dir.classList.toggle('on');dall.firstChild.textContent=on?'Close the index':'Explore all 71';if(on&&window.ScrollTrigger)ScrollTrigger.refresh()});
 // ---- counters
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',t0=performance.now(),d=RM?0:1600;(function f(now){const p=d?Math.min(1,(now-t0)/d):1,v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=v.toLocaleString('en-US')+s;if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.4});io.observe($('#stats'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',t0=performance.now(),d=(RM||NOAN)?0:1600;(function f(now){const p=d?Math.min(1,(now-t0)/d):1,v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=(b.dataset.p?String(v):v.toLocaleString('en-US'))+s;if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.4});io.observe($('#stats'));
 // ---- header / menu
 const hd=$('#hd'),bg=$('#bg'),mn=$('#mn');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>24),{passive:true});
 bg.addEventListener('click',()=>{const on=mn.classList.toggle('on');bg.classList.toggle('on',on);bg.setAttribute('aria-expanded',on)});mn.addEventListener('click',()=>{mn.classList.remove('on');bg.classList.remove('on')});
 document.querySelectorAll('.pill i:empty').forEach(i=>i.innerHTML=AR);
 // ---- form
 function val(id){return $(id).value.trim()}
-$('#f_file').addEventListener('change',e=>{const n=e.target.files.length;e.target.parentElement.firstElementChild.textContent=n?`${n} file${n>1?'s':''} attached (send separately in the chat)`:'Attach drawings or a BOQ (PDF, DWG, images)'});
-document.querySelectorAll('#cf [data-via]').forEach(b=>b.addEventListener('click',()=>{const via=b.dataset.via,L=['Request from the KINETIX website',''];[['Name','#f_name'],['Company / project','#f_co'],['Phone','#f_ph'],['Email','#f_em']].forEach(([k,id])=>{const v=val(id);if(v)L.push(k+': '+v)});const m=val('#f_msg');if(m)L.push('',m);const txt=L.join('\n');const url=via==='mail'?'mailto:info@yourdomain.com?subject='+encodeURIComponent('Request from the KINETIX website')+'&body='+encodeURIComponent(txt):'https://wa.me/201000000000?text='+encodeURIComponent(txt);window.open(url,via==='mail'?'_self':'_blank')}));
+document.querySelectorAll('#cf [data-via]').forEach(b=>b.addEventListener('click',()=>{const via=b.dataset.via,L=['Request from the KINETIX website',''];[['Name','#f_name'],['Company / project','#f_co'],['Phone','#f_ph'],['Email','#f_em']].forEach(([k,id])=>{const v=val(id);if(v)L.push(k+': '+v)});const m=val('#f_msg');if(m)L.push('',m);const txt=L.join('\n');const url=via==='mail'?'mailto:info@kinetix-eg.com?subject='+encodeURIComponent('Request from the KINETIX website')+'&body='+encodeURIComponent(txt):'https://wa.me/201000000000?text='+encodeURIComponent(txt);window.open(url,via==='mail'?'_self':'_blank')}));
 // ---- wordmark
 fetch('img/name.svg').then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml');['wm','wm2'].forEach(id=>{const g=document.getElementById(id);g.innerHTML='';[...d.documentElement.children].forEach(c=>g.appendChild(document.importNode(c,true)))})}).catch(()=>{});
 // ---- hero mosaic
-const HS=[{src:'img/hero.jpg',fx:.78,fy:.4,k:'Ductwork, hung before the ceiling closes'},{src:'img/hero2.jpg',fx:.72,fy:.45,k:'Concealed units, tested before handover'},{src:'img/hero3.jpg',fx:.72,fy:.4,k:'Kitchen extraction sized for the menu'}];
+const HS=[{src:'img/hero.jpg',fx:.78,fy:.4,k:'Ductwork above the ceiling'},{src:'img/hero2.jpg',fx:.72,fy:.45,k:'Concealed units, tested'},{src:'img/hero3.jpg',fx:.72,fy:.4,k:'Kitchen extraction'}];
 const cv=$('#mz'),cx=cv.getContext('2d');let W=0,H=0,D=1,cols=10,rows=7,cells=[],cur=0,nxt=-1,t0=0,intro=-1,ready=[],him=[],live=true,loop=false;
-const G=3,RR=10,hasRR=typeof cx.roundRect==='function';
+const G=0,RR=14,hasRR=typeof cx.roundRect==='function';
 HS.forEach((h,i)=>{const im=new Image();im.src=h.src;im.onload=()=>{ready[i]=1;if(i===0){intro=performance.now();if(!loop){loop=true;requestAnimationFrame(frame)}}};him[i]=im});
 function mkCells(){cells=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const r=Math.random();cells.push({x,y,t:r<.16?-(.3+Math.random()*.5):r<.3?(.2+Math.random()*.5):(Math.random()-.5)*.16,ph:Math.random()*6.3,d:Math.random()})}}
 function size(){const r=cv.parentElement.getBoundingClientRect();D=Math.min(1.5,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);const c2=W<600?6:10,r2=W<600?8:7;if(c2!==cols||r2!==rows||!cells.length){cols=c2;rows=r2;mkCells()}}
@@ -392,8 +399,11 @@ const ease=p=>1-Math.pow(1-p,3),cl=v=>Math.max(0,Math.min(1,v));
 function frame(now){
  if(!live){requestAnimationFrame(frame);return}
  cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);const cw=W/cols,ch=H/rows;
- const ip=RM?1:cl((now-intro)/1600);
- cells.forEach(c=>{const a=ease(cl((ip-c.d*.55)/.45));if(a<=0)return;cx.save();cp(c,cw,ch);cx.clip();di(cur,a);if(nxt>=0){const tp=(now-t0)/1400,b=ease(cl((tp-c.d*.5)/.5));if(b>0)di(nxt,b)}const t=c.t+(RM?0:.08*Math.sin(now/1700+c.ph));if(Math.abs(t)>.04){cx.fillStyle=t>0?`rgba(255,255,255,${(t*.1).toFixed(3)})`:`rgba(6,7,8,${(-t*.3).toFixed(3)})`;cx.fillRect(c.x*cw,c.y*ch,cw,ch)}cx.restore()});
+ const ip=(RM||NOAN)?1:cl((now-intro)/1600);
+ const act=ip<1||nxt>=0;
+ if(!act){di(cur,1)}else{
+ const tp=nxt>=0?(now-t0)/1400:0,fade=nxt>=0?1-cl((tp-1)/.5):1-cl((ip-.85)/.15);
+ cells.forEach(c=>{const a=ease(cl((ip-c.d*.55)/.45));if(a<=0)return;cx.save();cp(c,cw,ch);cx.clip();di(cur,a);if(nxt>=0){const b=ease(cl((tp-c.d*.5)/.5));if(b>0)di(nxt,b)}const t=c.t*fade;if(Math.abs(t)>.04){cx.fillStyle=t>0?`rgba(255,255,255,${(t*.1).toFixed(3)})`:`rgba(6,7,8,${(-t*.3).toFixed(3)})`;cx.fillRect(c.x*cw,c.y*ch,cw,ch)}cx.restore()})}
  if(nxt>=0&&(now-t0)/1400>1.5){cur=nxt;nxt=-1}
  requestAnimationFrame(frame)}
 new IntersectionObserver(es=>es.forEach(e=>live=e.isIntersecting),{threshold:0}).observe(cv);

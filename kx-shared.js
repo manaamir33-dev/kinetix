@@ -23,13 +23,14 @@ function tiltInit(root){if(!FINE||RM)return;root.querySelectorAll('.pt').forEach
 // ---- RFQ drawer
 const D=`<div class="rqd" id="rqd" aria-hidden="true"><div class="rqx" id="rqx"></div><aside class="rqp" role="dialog" aria-label="RFQ list"><div class="rqh"><span class="lab"><i>RFQ</i>Request for quotation</span><button type="button" class="rqc" id="rqc" aria-label="Close">×</button></div><div class="rql" id="rql"></div><form class="rqf" id="rqf" novalidate><div class="two"><label>Name<input id="r_name" autocomplete="name" required></label><label>Company<input id="r_co" autocomplete="organization"></label></div><div class="two"><label>Phone<input id="r_ph" type="tel" inputmode="tel" autocomplete="tel" required></label><label>Project / location<input id="r_pr"></label></div><label>Notes, quantities or drawings reference<textarea id="r_msg" placeholder="Sizes, quantities, consultant spec, site and timing"></textarea></label><div class="rqb"><button class="btn" type="submit" data-via="wa">Send RFQ on WhatsApp</button><button class="btn g" type="submit" data-via="mail">Send by email</button></div><p class="rqn">Your list opens in WhatsApp or your mail app with every item and quantity filled in. Our estimation team replies with a priced technical offer.</p></form></aside></div>`;
 function drawRfq(){const l=$('#rql');if(!l)return;if(!rfq.length){l.innerHTML='<p class="rqe">Your RFQ list is empty. Add products from the catalogue, then send the whole list in one request.</p>';return}l.innerHTML=rfq.map(it=>{const p=byId[it.id];return `<div class="rqi" data-id="${it.id}"><div class="rqt">${tile(p)}</div><div><b>${esc(p.n)}</b><span>${p.code} · ${esc(famName[p.f])}</span></div><div class="rqq"><button type="button" data-q="-1" aria-label="Less">−</button><em>${it.q}</em><button type="button" data-q="1" aria-label="More">+</button></div><button type="button" class="rqr" data-rm aria-label="Remove">×</button></div>`}).join('')}
-function openRfq(){drawRfq();$('#rqd').classList.add('on');$('#rqd').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function openRfq(){if(!$('#rqd'))mount();drawRfq();$('#rqd').classList.add('on');$('#rqd').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function closeRfq(){$('#rqd').classList.remove('on');$('#rqd').setAttribute('aria-hidden','true');document.body.style.overflow=''}
 window.KX_openRfq=openRfq;
 function rfqText(f){const L=['RFQ from the KINETIX website','',...rfq.map((it,i)=>`${i+1}. ${byId[it.id].n} (${byId[it.id].code}) × ${it.q}`),'','Name: '+f.r_name.value.trim(),f.r_co.value.trim()&&'Company: '+f.r_co.value.trim(),'Phone: '+f.r_ph.value.trim(),f.r_pr.value.trim()&&'Project: '+f.r_pr.value.trim(),f.r_msg.value.trim()&&'Notes: '+f.r_msg.value.trim()].filter(x=>x!==''&&x!==false&&x!==undefined);return L.join('\n')}
 // ---- init
+let mounted=false;function mount(){if(mounted)return;mounted=true;document.body.insertAdjacentHTML('beforeend',D);badge()}
 document.addEventListener('DOMContentLoaded',()=>{
- document.body.insertAdjacentHTML('beforeend',D);badge();
+ mount();
  document.addEventListener('click',e=>{
   const a=e.target.closest('[data-add]');if(a){e.preventDefault();add(a.dataset.add,a);return}
   if(e.target.closest('.rq')){e.preventDefault();openRfq();return}
