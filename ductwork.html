@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ductwork — KINETIX</title>
+<meta name="description" content="KINETIX fabricates rectangular, round, lined, double-wall and black steel ductwork in its own workshop to SMACNA and DW/144, with a construction schedule tool, a surface-area estimator and the full fittings range.">
+<link rel="icon" href="img/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kx.css">
+<style>
+:root{--bg:#F3F3F0;--sf:#FFFFFF;--ink:#101113;--tx:#1A1B1D;--mu:#6F7174;--red:#C8232C;--ln:rgba(16,17,19,.09);--r:26px;--R:clamp(72px,10vw,160px);--w:1240px;--gx:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(var(--w),100% - 2*var(--gx));margin-inline:auto}
+.sec{padding:clamp(48px,6.5vw,96px) 0}
+.lab{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--mu);letter-spacing:.01em}
+.lab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.dark .lab{color:rgba(242,242,240,.7)}
+h1,h2,h3{font-weight:500;letter-spacing:-.025em;line-height:1.06}
+h1{font-size:clamp(40px,5.4vw,76px);line-height:1.02;letter-spacing:-.03em;margin-top:18px}
+h2{font-size:clamp(30px,3.9vw,54px);margin-top:12px;max-width:16ch}
+h1 em,h2 em{font-style:normal;font-weight:300;color:var(--mu)}
+.dark h1 em,.dark h2 em{color:rgba(242,242,240,.62)}
+p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-top:22px;line-height:1.6}
+.dark p.lead{color:rgba(242,242,240,.75)}
+.pill{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;white-space:nowrap;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .4s}
+.pill i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s;flex:none}
+.pill svg{width:15px;height:15px}
+.pill:hover{transform:translateY(-2px);box-shadow:0 18px 34px -18px rgba(16,17,19,.5)}
+.pill:hover i{transform:rotate(-45deg)}
+.pill.r{background:var(--red)}
+.pill.o{background:#fff;color:var(--ink);border:1px solid rgba(16,17,19,.14)}
+.pill.o i{background:var(--ink);color:#fff}
+.pill.w{background:#fff;color:var(--ink)}
+.pill.w i{background:var(--ink);color:#fff}
+.pill.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.pill.g i{background:#fff;color:var(--ink)}
+.pill.s{height:44px;padding-left:18px;font-size:14px}
+.pill.s i{width:34px;height:34px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(16,17,19,.14);font-size:13.5px;font-weight:500;background:#fff;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.chip:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-1px)}
+.ab{width:48px;height:48px;border-radius:50%;border:1px solid rgba(16,17,19,.16);display:grid;place-items:center;background:#fff;transition:background .3s,color .3s,transform .3s}
+.ab:hover{background:var(--ink);color:#fff}
+.ab svg{width:16px;height:16px}
+.dark{background:var(--ink);color:#F2F2F0}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 32px}
+.arr{display:flex;gap:10px}
+/* header */
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;padding:18px 0;transition:background .4s,padding .4s,box-shadow .4s}
+.hd.sc{background:rgba(243,243,240,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 0;box-shadow:0 1px 0 var(--ln)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.lg{display:flex;align-items:center;gap:12px}
+.lg img{width:42px;height:42px}
+.lg svg{height:19px;width:auto;color:var(--ink)}
+.nv{display:flex;gap:4px}
+.nv a{padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .3s}
+.nv a:hover{background:rgba(16,17,19,.06)}
+.ha{display:flex;align-items:center;gap:10px}
+.rq{width:48px;height:48px;border-radius:50%;border:1px solid rgba(16,17,19,.16);background:#fff;color:var(--ink)}
+.rq b{font:600 11px/20px Montserrat,sans-serif}
+.bg{display:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(16,17,19,.16);background:#fff;place-items:center}
+.bg span,.bg span::before,.bg span::after{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:transform .3s,opacity .3s}
+.bg span::before,.bg span::after{content:"";position:absolute;left:0}
+.bg span::before{top:-6px}.bg span::after{top:6px}
+.bg.on span{background:transparent}.bg.on span::before{transform:translateY(6px) rotate(45deg)}.bg.on span::after{transform:translateY(-6px) rotate(-45deg)}
+.mn{display:none;position:fixed;inset:74px 14px auto 14px;z-index:59;background:#fff;border-radius:var(--r);padding:14px;box-shadow:0 30px 60px -20px rgba(16,17,19,.3)}
+.mn.on{display:block}
+.mn a{display:block;padding:14px 16px;border-radius:16px;font-size:17px;font-weight:500}
+.mn a:hover{background:var(--bg)}
+/* hero */
+.hero{padding:clamp(120px,14vw,168px) 0 0}
+.hg{display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(28px,4vw,64px);align-items:center}
+.hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;padding-top:26px;border-top:1px solid var(--ln)}
+.stats b{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.stats span{display:block;font-size:12.5px;color:var(--mu);margin-top:8px;line-height:1.35}
+.hm{position:relative}
+.mzw{position:relative;aspect-ratio:4/3.35;border-radius:var(--r) var(--r) var(--r) var(--R);overflow:hidden;background:#0c0d0e;transform:translateZ(0)}
+.mzw canvas{position:absolute;inset:0;width:100%;height:100%}
+.hk{position:absolute;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 12px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font-size:13px;font-weight:500;backdrop-filter:blur(8px);transition:opacity .4s,transform .4s}
+.hk::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hk.f{opacity:0;transform:translateY(6px)}
+.hn{position:absolute;right:18px;bottom:18px;display:flex;align-items:center;gap:10px}
+.cnt{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;font-weight:500;color:var(--ink);backdrop-filter:blur(8px)}
+.cnt b{font-weight:600}
+.cnt .bar{width:46px;height:2px;background:rgba(16,17,19,.15);border-radius:2px;overflow:hidden;margin-left:6px}
+.cnt .bar i{display:block;height:100%;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.cnt .bar i.run{animation:hb 7s linear forwards}
+@keyframes hb{to{transform:scaleX(1)}}
+.hn .ab{width:42px;height:42px;background:rgba(255,255,255,.9);border:0;backdrop-filter:blur(8px)}
+.hn .ab:hover{background:var(--ink)}
+.sect{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(28px,3.5vw,48px)}
+.sect>span{font-size:13px;color:var(--mu);margin-right:8px}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.cat{background:#fff;border-radius:var(--r);padding:12px 12px 18px;display:flex;flex-direction:column;gap:10px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;position:relative}
+.cat:hover{transform:translateY(-5px);box-shadow:0 34px 60px -34px rgba(16,17,19,.35)}
+.cat .pt{border-radius:18px;background:#F4F4F1;aspect-ratio:3/2}
+.cat .pt img{mix-blend-mode:multiply}
+.cat h3{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:6px 6px 0}
+.cat p{font-size:13px;color:var(--mu);line-height:1.5;margin:0 6px}
+.cat .x{display:flex;justify-content:space-between;align-items:center;margin:auto 6px 0;padding-top:10px}
+.cat .x span{font-size:12.5px;color:var(--mu)}
+.cat .x i{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s}
+.cat .x svg{width:14px;height:14px}
+.cat:hover .x i{transform:rotate(-45deg);background:var(--red)}
+.cat.rfqc{background:var(--ink);color:#fff;justify-content:flex-end;padding:26px 24px;border-radius:var(--r) var(--r) var(--R) var(--r)}
+.cat.rfqc h3{font-size:22px;font-weight:500;margin:0;letter-spacing:-.02em}
+.cat.rfqc h3 em{font-style:normal;font-weight:300;color:rgba(255,255,255,.65)}
+.cat.rfqc p{color:rgba(255,255,255,.7);margin:10px 0 18px}
+/* services */
+.scr{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:40px 0 8px;margin:0 calc(-1*var(--gx));padding-inline:var(--gx)}
+.scr::-webkit-scrollbar{display:none}
+.sv{flex:0 0 clamp(250px,24vw,320px);scroll-snap-align:start;cursor:pointer}
+.sv .im{aspect-ratio:4/4.6;overflow:hidden;border-radius:var(--r) var(--r) var(--r) 96px;position:relative;background:#ddd}
+.sv .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.sv:hover .im img{transform:scale(1.06)}
+.sv .n{position:absolute;left:14px;top:14px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center}
+.sv h3{font-size:18px;font-weight:600;margin:16px 6px 0;letter-spacing:-.01em}
+.sv p{font-size:13.5px;color:var(--mu);margin:6px 6px 0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sv .x{display:flex;align-items:center;gap:10px;margin:14px 6px 0;font-size:13.5px;font-weight:500}
+.sv .x i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(16,17,19,.16);display:grid;place-items:center;transition:transform .45s,background .3s,color .3s,border-color .3s}
+.sv .x svg{width:13px;height:13px}
+.sv:hover .x i{background:var(--ink);color:#fff;border-color:var(--ink);transform:rotate(-45deg)}
+/* projects */
+.pj{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.pjc{position:relative;aspect-ratio:16/10.5;border-radius:var(--r);overflow:hidden;cursor:pointer;background:#ccc;color:#fff}
+.pjc:nth-child(1){border-bottom-left-radius:var(--R)}
+.pjc:nth-child(4){border-top-right-radius:var(--R)}
+.pjc img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.pjc:hover img,.pjc.on img{transform:scale(1.05)}
+.pjc .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,19,0) 40%,rgba(16,17,19,.85))}
+.pjc .tg{position:absolute;left:16px;top:16px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center}
+.pjc .tx{position:absolute;left:22px;right:80px;bottom:20px}
+.pjc h3{font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.02em}
+.pjc .tx span{display:block;font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
+.pjc .x{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.pjc .x svg{width:15px;height:15px}
+.pjc:hover .x{transform:rotate(-45deg);background:var(--red);color:#fff}
+.pjc ul{position:absolute;left:22px;right:22px;bottom:22px;list-style:none;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s;font-size:13.5px;line-height:1.5}
+.pjc ul li{padding-left:14px;position:relative}
+.pjc ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.pjc.on .ov{background:linear-gradient(180deg,rgba(16,17,19,.1),rgba(16,17,19,.92) 60%)}
+.pjc.on .tx{opacity:0}
+.pjc.on ul{opacity:1;transform:none}
+.pjc.on .x{transform:rotate(45deg)}
+.dir{margin-top:16px;border-radius:var(--R) var(--r) var(--r) var(--r);padding:clamp(28px,4vw,52px);display:none}
+.dir.on{display:block}
+.dg{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:8px}
+.dg h4{display:flex;align-items:baseline;gap:10px;font-weight:500;font-size:15px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14);line-height:1.3}
+.dg h4 b{font-size:28px;font-weight:500;letter-spacing:-.03em}
+.dg ul{list-style:none;margin-top:10px}
+.dg li{font-size:13px;color:rgba(242,242,240,.75);padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+/* why */
+.why{border-radius:var(--R) var(--r) var(--r) var(--r);padding:clamp(28px,4.5vw,64px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px)}
+.pts{list-style:none;margin-top:30px;display:grid;gap:16px}
+.pts li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.pts li i{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600}
+.pts b{display:block;font-weight:600;font-size:17px}
+.pts span{display:block;font-size:14px;color:rgba(242,242,240,.72);margin-top:4px;line-height:1.55}
+.wr{display:flex;flex-direction:column;gap:12px}
+.wn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.wn b{font-size:clamp(28px,2.6vw,38px);font-weight:500;letter-spacing:-.03em;white-space:nowrap;line-height:1}
+.wn b small{font-size:14px;font-weight:400;color:rgba(242,242,240,.65);margin-left:4px;letter-spacing:0}
+.wn span{font-size:13.5px;color:rgba(242,242,240,.75);line-height:1.5}
+.wr .eq{font-size:13.5px;color:rgba(242,242,240,.6);line-height:1.55;margin-top:6px}
+/* chairman */
+.qb{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,4vw,64px);align-items:center}
+.qi{aspect-ratio:4/3.4;border-radius:var(--r) var(--R) var(--r) var(--r);overflow:hidden}
+.qi img{width:100%;height:100%;object-fit:cover}
+.qt p{color:var(--mu);margin-top:20px;max-width:52ch;line-height:1.65}
+.who{display:flex;align-items:center;gap:14px;margin-top:26px}
+.who b{display:block;font-weight:600}
+.who span{display:block;font-size:13px;color:var(--mu)}
+/* contact */
+.ct{border-radius:var(--r) var(--r) var(--R) var(--r);padding:clamp(28px,4.5vw,64px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,64px)}
+.cl .pill{margin-top:26px}
+.cl .ml{display:block;margin-top:22px;font-weight:500}
+.cl .ad{display:block;font-size:14px;color:rgba(242,242,240,.6);margin-top:6px}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cf input,.cf textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:15px 18px;color:#fff;font:inherit;font-size:15px;transition:border-color .3s,background .3s}
+.cf input:focus,.cf textarea:focus{outline:0;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+.cf input::placeholder,.cf textarea::placeholder{color:rgba(242,242,240,.5)}
+.cf textarea{grid-column:1/-1;min-height:120px;resize:vertical}
+.cf label.file{grid-column:1/-1;display:flex;align-items:center;gap:12px;border:1px dashed rgba(255,255,255,.3);border-radius:18px;padding:14px 18px;font-size:14px;color:rgba(242,242,240,.7);cursor:pointer}
+.cf label.file input{display:none}
+.cf .bt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+/* footer */
+.ft{padding:40px 0 110px}
+.ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--ln);padding-top:28px}
+.ft nav{display:flex;flex-wrap:wrap;gap:4px}
+.ft nav a{padding:8px 12px;border-radius:999px;font-size:13.5px;font-weight:500}
+.ft nav a:hover{background:rgba(16,17,19,.06)}
+.ft small{font-size:12.5px;color:var(--mu)}
+.wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center;z-index:55;box-shadow:0 14px 30px -10px rgba(200,35,44,.6);transition:transform .3s}
+.wa:hover{transform:scale(1.06)}
+/* overlay */
+.ov2{position:fixed;inset:0;z-index:80;visibility:hidden}
+.ov2.on{visibility:visible}
+.ov2 .bk{position:absolute;inset:0;background:rgba(16,17,19,.55);backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
+.ov2.on .bk{opacity:1}
+.ov2 .pn{position:absolute;top:12px;right:12px;bottom:12px;width:min(560px,calc(100% - 24px));background:#fff;border-radius:var(--r) var(--r) var(--r) 96px;overflow:auto;padding:22px 22px 32px;transform:translateX(40px);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.ov2.on .pn{transform:none;opacity:1}
+.ov2 .cl2{position:absolute;right:18px;top:18px;z-index:2}
+.ov2 .im{aspect-ratio:4/3;border-radius:20px 20px 20px 72px;overflow:hidden}
+.ov2 .im img{width:100%;height:100%;object-fit:cover}
+.ov2 h2{font-size:30px;margin-top:22px}
+.ov2 p{color:var(--mu);margin-top:12px;line-height:1.65}
+.ov2 .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ov2 .tg span{height:34px;padding:0 14px;border-radius:999px;background:var(--bg);font-size:13px;font-weight:500;display:inline-flex;align-items:center}
+.ov2 .pill{margin-top:26px}
+/* reveal */
+.gs .rv{opacity:0;transform:translateY(26px)}
+.dwp{border-radius:var(--r) var(--r) var(--r) var(--R);padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.dwi{aspect-ratio:4/3.2;border-radius:var(--r) var(--r) var(--R) var(--r);overflow:hidden}
+.dwi img{width:100%;height:100%;object-fit:cover}
+.dws{display:flex;gap:28px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.dws b{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em}
+.dws span{font-size:12.5px;color:rgba(242,242,240,.65)}
+/* responsive */
+@media(max-width:1040px){.dwp{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.dg{grid-template-columns:repeat(3,1fr)}.why,.ct,.qb{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.hero{padding-top:104px}.nv{display:none}.bg{display:grid}.hd .pill{display:none}.pj{grid-template-columns:1fr}.pjc:nth-child(4){border-top-right-radius:var(--r)}.pjc:nth-child(1){border-bottom-left-radius:var(--R)}.dg{grid-template-columns:1fr 1fr}.cf{grid-template-columns:1fr}.qi{aspect-ratio:4/3}.sv{flex-basis:78vw}.mzw{aspect-ratio:4/3.6}h2{max-width:none}}
+@media(max-width:560px){.cats{grid-template-columns:1fr 1fr;gap:10px}.cat{padding:8px 8px 12px;gap:8px}.cat p{display:none}.cat h3{font-size:14.5px;margin:4px 4px 0}.cat .x{margin:auto 4px 0;padding-top:6px}.cat .x i{width:32px;height:32px}.cat .x span{font-size:12px}.cat.rfqc{grid-column:1/-1;padding:22px 20px}.cat.rfqc p{display:block}.dg{grid-template-columns:1fr}.stats{gap:14px}.hn .ab{display:none}.cnt .bar{display:none}.hk{max-width:calc(100% - 120px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:42px;padding-left:28px}.hk::before{position:absolute;left:12px;top:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gs .rv{opacity:1;transform:none}}
+</style>
+<style>
+.dh{padding:clamp(120px,14vw,168px) 0 0}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.rc{background:#fff;border-radius:var(--r);padding:12px 12px 18px;display:flex;flex-direction:column;gap:10px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.rc:hover{transform:translateY(-5px);box-shadow:0 34px 60px -34px rgba(16,17,19,.35)}
+.rc .pt{border-radius:18px;background:#F4F4F1}
+.rc h3{font-size:17px;font-weight:600;margin:6px 6px 0}
+.rc ul{list-style:none;margin:0 6px;font-size:13px;color:var(--mu);line-height:1.55}
+.rc ul li{padding-left:12px;position:relative}.rc ul li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.rc .x{display:flex;justify-content:space-between;align-items:center;margin:auto 6px 0;padding-top:10px;font-size:13px;font-weight:500}
+.rc .x i{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .45s,background .3s}.rc .x svg{width:14px;height:14px}.rc:hover .x i{transform:rotate(-45deg);background:var(--red)}
+/* tools */
+.tool{border-radius:var(--R) var(--r) var(--r) var(--r);padding:clamp(28px,4.5vw,60px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,56px)}
+.tool.b{border-radius:var(--r) var(--r) var(--R) var(--r)}
+.fld{display:grid;gap:14px;margin-top:26px}
+.fld label{display:grid;gap:8px;font-size:13px;color:rgba(242,242,240,.7)}
+.fld select,.fld input[type=number]{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;color:#fff;font:inherit;font-size:15px;appearance:none;-webkit-appearance:none}
+.fld select option{color:#101113}
+.fld input[type=range]{width:100%;accent-color:var(--red);margin-top:4px}
+.fld .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{display:grid;gap:12px;align-content:start}
+.oc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:16px 20px}
+.oc small{display:block;font-size:12px;color:rgba(242,242,240,.6);margin-bottom:4px}
+.oc b{font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.15;display:block}
+.oc span{display:block;font-size:13.5px;color:rgba(242,242,240,.78);margin-top:4px;line-height:1.5}
+.oc.big b{font-size:clamp(30px,3.4vw,46px)}
+.o2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:12.5px;color:rgba(242,242,240,.55);line-height:1.5;margin-top:4px}
+.fx{font-size:13px;color:rgba(242,242,240,.7);margin-top:10px;background:rgba(255,255,255,.05);border-radius:14px;padding:12px 14px;line-height:1.6}
+/* fittings */
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.fc{background:#fff;border-radius:var(--r);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;min-height:230px}
+.fc svg{width:100%;height:120px;display:block}
+.fc h3{font-size:16px;font-weight:600;margin-top:6px}
+.fc p{font-size:13px;color:var(--mu);line-height:1.5}
+.fc a{font-size:13px;font-weight:500;margin-top:auto;display:inline-flex;gap:8px;align-items:center}
+/* two col lists */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;align-items:start}
+.lst{background:#fff;border-radius:var(--r);padding:clamp(22px,3vw,34px)}
+.lst h3{font-size:20px;font-weight:600;margin-bottom:14px}
+.lst ul{list-style:none;display:grid;gap:10px}
+.lst li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:14px;line-height:1.5}
+.lst li b{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--bg);font-size:12px;font-weight:600;white-space:nowrap}
+.lst li span{color:var(--mu)}
+table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.tb th,.tb td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+.tb th{font-weight:500;color:var(--mu);font-size:12.5px}
+.tb tr:last-child td{border-bottom:0}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.st{background:#fff;border-radius:var(--r);padding:22px 22px 24px}
+.st i{width:40px;height:40px;border-radius:50%;border:1px solid rgba(16,17,19,.16);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600}
+.st h3{font-size:17px;font-weight:600;margin-top:16px}
+.st p{font-size:13.5px;color:var(--mu);line-height:1.55;margin-top:6px}
+.mach{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.mat{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:40px}
+.cta2{border-radius:var(--r) var(--r) var(--R) var(--r);padding:clamp(28px,4.5vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+@media(max-width:1040px){.rg,.fg{grid-template-columns:repeat(2,1fr)}.tool,.two,.mat{grid-template-columns:1fr}.proc{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.rg,.fg,.proc{grid-template-columns:1fr}.o2{grid-template-columns:1fr}.fld .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd"><div class="wrap">
+ <a class="lg" href="index.html" aria-label="KINETIX home"><img src="img/emblem.png" alt="" width="42" height="42"><svg id="wm" viewBox="10.6 19.4 686.6 118" aria-hidden="true"></svg></a>
+ <nav class="nv" aria-label="Main"><a href="products.html">Products</a><a href="ductwork.html">Ductwork</a><a href="index.html#services">Services</a><a href="index.html#projects">Projects</a><a href="index.html#why">Why KINETIX</a><a href="index.html#contact">Contact</a></nav>
+ <div class="ha"><a class="rq ab" href="products.html#rfq" aria-label="RFQ list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><b>0</b></a><a class="pill r s" href="index.html#contact">Send drawings<i></i></a><button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><span></span></button></div>
+</div></header>
+<div class="mn" id="mn"><a href="products.html">Products</a><a href="products.html">Full catalogue</a><a href="ductwork.html">Ductwork</a><a href="index.html#services">Services</a><a href="index.html#projects">Projects</a><a href="index.html#why">Why KINETIX</a><a href="index.html#chairman">Chairman</a><a href="index.html#contact">Contact</a></div>
+
+<main>
+<section class="dh"><div class="wrap">
+ <div class="hg">
+  <div class="ht">
+   <span class="lab">Ductwork · fabricated in our workshop</span>
+   <h1>Sheet metal, <em>built to the standard.</em></h1>
+   <p class="lead">Rectangular, round, lined, double-wall and black steel ductwork, fabricated in-house to SMACNA and DW/144 from the approved shop drawings, with every fitting and joint the network needs.</p>
+   <div class="hb"><a class="pill r" href="#tool">Check the construction schedule<i></i></a><a class="pill o" href="products.html#f=dw">Ductwork catalogue<i></i></a></div>
+   <div class="stats" id="stats"><div><b data-n="150" data-s=" t">0</b><span>fabrication capacity per month</span></div><div><b data-n="25" data-s="+">0</b><span>machines in the workshop</span></div><div><b data-n="4">0</b><span>pressure classes, ½ to 4 in. w.g.</span></div><div><b data-n="1200">0</b><span>mm standard straight length</span></div></div>
+  </div>
+  <div class="hm"><div class="mzw" style="aspect-ratio:4/3.35;background:#ddd"><img src="img/family.jpg" alt="Galvanised ductwork in the KINETIX workshop" style="width:100%;height:100%;object-fit:cover;display:block" loading="eager"></div></div>
+ </div>
+</div></section>
+
+<section class="sec" id="range"><div class="wrap">
+ <div class="sh rv"><div><span class="lab">The range</span><h2>Four families, <em>one workshop.</em></h2></div></div>
+ <div class="rg" id="rg"></div>
+</div></section>
+
+<section class="sec" id="tool" style="padding-top:0"><div class="wrap"><div class="tool dark rv">
+ <div>
+  <span class="lab">Construction schedule</span><h2>What gauge, <em>what joint.</em></h2>
+  <p class="lead">Pick the pressure class and the larger side of the duct. The result follows the SMACNA transverse-joint tables and the workshop schedule we fabricate to.</p>
+  <div class="fld">
+   <label>Pressure class<select id="pc"><option value="1">1 in. w.g. (250 Pa) · low pressure</option><option value="2" selected>2 in. w.g. (500 Pa) · low pressure</option><option value="3">3 in. w.g. (750 Pa) · medium pressure</option></select></label>
+   <label>Larger side of the duct <span id="wv" style="color:#fff;font-weight:500"></span><input id="wr" type="range" min="100" max="2700" step="10" value="600"><input id="wn" type="number" min="100" max="2700" step="10" value="600" aria-label="Larger side in millimetres"></label>
+  </div>
+  <p class="note">All duct sides beaded at 300 mm spacing. Maximum joint spacing 4 ft (1.2 m). Sizes above the table are engineered case by case.</p>
+ </div>
+ <div class="out" id="out"></div>
+</div></div></section>
+
+<section class="sec" id="area" style="padding-top:0"><div class="wrap"><div class="tool b dark rv">
+ <div>
+  <span class="lab">Surface area and weight</span><h2>How much sheet <em>a piece takes.</em></h2>
+  <p class="lead">The method we use to quantify duct runs and fittings. Enter the dimensions in millimetres and the estimator returns the sheet area and the weight for the gauge.</p>
+  <div class="fld">
+   <label>Piece<select id="ft"><option value="straight">Straight duct</option><option value="elbow">Elbow</option><option value="offset">Offset</option><option value="reducer">Reducer</option><option value="transition">Transition</option><option value="tee">Tee</option></select></label>
+   <div class="row"><label>Width W (mm)<input id="aw" type="number" value="600" min="50"></label><label>Height H (mm)<input id="ah" type="number" value="400" min="50"></label></div>
+   <div class="row" id="r2"><label>Length L (mm)<input id="al" type="number" value="1200" min="50"></label><label>Second length L2 (mm)<input id="al2" type="number" value="600" min="0"></label></div>
+   <div class="row" id="r3" style="display:none"><label>Branch W2 × H2 (mm)<input id="aw2" type="number" value="300" min="50"></label><label>Branch H2 (mm)<input id="ah2" type="number" value="300" min="50"></label></div>
+   <div class="row"><label>Gauge<select id="ag"><option value="4.817">26 ga · 0.6 mm · 4.82 kg/m²</option><option value="5.64">24 ga · 0.7 mm · 5.64 kg/m²</option><option value="6.43" selected>22 ga · 0.8 mm · 6.43 kg/m²</option><option value="8.08">20 ga · 1.0 mm · 8.08 kg/m²</option><option value="10.52">18 ga · 1.3 mm · 10.52 kg/m²</option></select></label><label>Quantity<input id="aq" type="number" value="1" min="1"></label></div>
+  </div>
+  <div class="fx" id="fx"></div>
+ </div>
+ <div class="out" id="aout"></div>
+</div></div></section>
+
+<section class="sec" id="fittings" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><span class="lab">Fittings</span><h2>Every change of size, <em>shape and direction.</em></h2></div><a class="pill o" href="products.html#f=dw">All ductwork products<i></i></a></div>
+ <div class="fg" id="fg"></div>
+</div></section>
+
+<section class="sec" id="joints" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><span class="lab">Joints and seams</span><h2>How the pieces <em>hold together.</em></h2></div></div>
+ <div class="two rv">
+  <div class="lst"><h3>Transverse joints</h3><ul>
+   <li><b>T-1</b><span>Drive slip, 24 ga, on the smaller side up to 30 in. with angle reinforcement from 19 in.</span></li>
+   <li><b>T-6</b><span>Hemmed S slip, 24 or 22 ga, on widths up to 600 mm.</span></li>
+   <li><b>T-11 / T-13</b><span>Standing S, 1⅛ in. and 1⅝ in., with bar reinforcement as the class requires.</span></li>
+   <li><b>T-25 b</b><span>TDF and TDC 35 mm roll-on flange with corner pieces, cleats and gasket, from 600 mm upward.</span></li>
+   <li><b>SAF-30</b><span>Slip-on flange where the consultant calls for it.</span></li>
+   <li><b>T-22</b><span>Companion angles 1½ × 1½ × ⅛ in. and 2 × 2 × ⅛ in. on the widest ducts.</span></li>
+   <li><b>Welded</b><span>Angle-iron frames on black steel duct, bolted and gasketed.</span></li>
+  </ul></div>
+  <div class="lst"><h3>Longitudinal seams</h3><ul>
+   <li><b>Pittsburgh lock</b><span>The standard corner seam, 18 ga and up on the large ducts.</span></li>
+   <li><b>Double corner seam</b><span>Up to 20 ga, and on every duct longer than 1200 mm.</span></li>
+   <li><b>ACME lock</b><span>Where the drawing or the machine line calls for it.</span></li>
+   <li><b>Button-punch snap lock</b><span>Light-gauge duct assembled on site.</span></li>
+   <li><b>Sealing</b><span>Factory-applied sealant on every longitudinal seam, and on transverse joints of flanged duct.</span></li>
+  </ul>
+  <h3 style="margin-top:26px">Assembly on site</h3>
+  <p style="font-size:14px;color:var(--mu);line-height:1.55">Continuous gasket on the flange, bolts at the four corners, and duct clamps at centres not exceeding 200 mm, counted per side:</p>
+  <table class="tb"><tr><th>Duct side (mm)</th><th>Clamps</th><th>Duct side (mm)</th><th>Clamps</th></tr><tr><td>0 to 200</td><td>0</td><td>1250 to 1400</td><td>6</td></tr><tr><td>250 to 400</td><td>1</td><td>1450 to 1600</td><td>7</td></tr><tr><td>450 to 600</td><td>2</td><td>1650 to 1800</td><td>8</td></tr><tr><td>650 to 800</td><td>3</td><td>1850 to 2000</td><td>9</td></tr><tr><td>850 to 1000</td><td>4</td><td>2050 to 2200</td><td>10</td></tr><tr><td>1050 to 1200</td><td>5</td><td></td><td></td></tr></table>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="materials" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><span class="lab">Materials and standards</span><h2>The sheet, <em>and the rules it is cut to.</em></h2></div></div>
+ <div class="mat rv">
+  <div class="lst"><h3>Materials</h3><ul>
+   <li><b>G</b><span>Galvanised steel to ASTM A653, G90 / Z275. The core of the range.</span></li>
+   <li><b>H</b><span>Stainless steel to ASTM A240 / A480, for hospitals, laboratories, food and refineries.</span></li>
+   <li><b>A</b><span>Aluminium to ASTM B209, alloy 3003 H14.</span></li>
+   <li><b>P</b><span>Painted galvanised steel, epoxy or other paint systems.</span></li>
+   <li><b>MS</b><span>Black mild steel, 0.16 to 0.29 % carbon, fully welded, for kitchen exhaust and stacks.</span></li>
+  </ul>
+  <h3 style="margin-top:26px">Minimum sheet thickness by long side</h3>
+  <table class="tb"><tr><th>Long side (mm)</th><th>Tolerance</th><th>Class N, −400 to +1000 Pa</th><th>Class S, −1000 to +2500 Pa</th></tr><tr><td>100 to 500</td><td>0 to 4 mm</td><td>0.6 mm</td><td>0.7 mm</td></tr><tr><td>501 to 1000</td><td>0 to 4 mm</td><td>0.8 mm</td><td>0.9 mm</td></tr><tr><td>1001 to 2000</td><td>0 to 4 mm</td><td>1.0 mm</td><td>1.1 mm</td></tr><tr><td>2001 to 4000</td><td>0 to 5 mm</td><td>1.1 mm</td><td>1.2 mm</td></tr></table>
+  </div>
+  <div class="lst"><h3>Standards we fabricate to</h3><ul>
+   <li><b>SMACNA</b><span>HVAC Duct Construction Standards: gauge, reinforcement and joint tables by pressure class.</span></li>
+   <li><b>DW/144</b><span>Specification for sheet metal ductwork, classes A, B and C.</span></li>
+   <li><b>EN 1505</b><span>Rectangular sheet metal ducts and fittings, dimensions and vane alignment.</span></li>
+   <li><b>NFPA 96</b><span>Welded black steel for commercial kitchen exhaust.</span></li>
+   <li><b>ASTM</b><span>A653 galvanised, A240 / A480 stainless, B209 aluminium.</span></li>
+  </ul>
+  <h3 style="margin-top:26px">Straight duct as built</h3>
+  <ul><li><b>Beads</b><span>At 210 mm equal spacing, first bead 150 mm from the ends.</span></li><li><b>Cross-breaking</b><span>Fittings and panels from 483 mm upward.</span></li><li><b>Length</b><span>1200 mm standard, 1150 mm with TDC flanges.</span></li><li><b>Delivery</b><span>Fully assembled, or knocked down for straight ducts with factory sealant.</span></li></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="process" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><span class="lab">From drawing to delivery</span><h2>Six stages, <em>two quality gates.</em></h2></div></div>
+ <div class="proc rv">
+  <div class="st"><i>01</i><h3>Engineering preparation</h3><p>Approved shop drawings in CAD, a compliance statement against the project specification, a technical submittal for the consultant, and every duct line itemised into numbered parts with CAD MEP.</p></div>
+  <div class="st"><i>02</i><h3>Quality review</h3><p>The quality team checks every document and every input before it reaches the consultant, so nothing is missing when fabrication starts.</p></div>
+  <div class="st"><i>03</i><h3>Client confirmation</h3><p>The itemised drawings and the item schedule go to the client for confirmation before any sheet is cut.</p></div>
+  <div class="st"><i>04</i><h3>Work orders</h3><p>The technical office converts the confirmed items into work orders with CAM Duct and prints a sticker for every piece, so each part is traceable from coil to site.</p></div>
+  <div class="st"><i>05</i><h3>Production</h3><p>Straight ducts on the automatic line, reducers and elbows on the plasma cutter, flanges on the TDF former, each item on the machine built for it. Raw material and dimensions are checked during the run.</p></div>
+  <div class="st"><i>06</i><h3>Final quality and storage</h3><p>Quantities, stickers and finish are verified at the end of the order, and the pieces are stored so they arrive on site without damage.</p></div>
+ </div>
+ <div class="mach rv"><span class="lab" style="width:100%">The workshop</span><span class="chip">Automatic duct line</span><span class="chip">Decoilers to 10 t</span><span class="chip">CNC plasma cutting</span><span class="chip">TDF flange former</span><span class="chip">TDC flange machine</span><span class="chip">Hydraulic folder</span><span class="chip">3-roller plate bender</span><span class="chip">Duct beader</span><span class="chip">Lock former</span><span class="chip">Spiral tube former</span></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="cta2 dark rv">
+ <div><span class="lab">Send the drawings</span><h2>We price the run <em>from your shop drawings.</em></h2><p class="lead">A DWG, a PDF or the consultant schedule is enough. We return an itemised list with gauges, joints and weights.</p></div>
+ <div class="bt" style="display:flex;flex-wrap:wrap;gap:10px"><a class="pill w" href="index.html#contact">Send us your drawings<i></i></a><a class="pill g" href="products.html#f=dw">Ductwork catalogue<i></i></a></div>
+</div></div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+ <a class="lg" href="index.html"><img src="img/emblem.png" alt="" width="42" height="42"><svg id="wm2" viewBox="10.6 19.4 686.6 118" aria-hidden="true"></svg></a>
+ <nav aria-label="Footer"><a href="products.html">Products</a><a href="products.html">Catalogue</a><a href="ductwork.html">Ductwork</a><a href="index.html#services">Services</a><a href="index.html#projects">Projects</a><a href="index.html#why">Why KINETIX</a><a href="index.html#contact">Contact</a></nav>
+ <small>© KINETIX · Engineering the perfect flow</small>
+</div></footer>
+<a class="wa" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg></a>
+
+<script src="catalog.js"></script>
+<script src="kx-shared.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches||/noan/.test(location.search);
+const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+document.querySelectorAll('.pill i:empty').forEach(i=>i.innerHTML=AR);
+// header
+const hd=$('#hd'),bg=$('#bg'),mn=$('#mn');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>24),{passive:true});hd.classList.toggle('sc',scrollY>24);
+bg.addEventListener('click',()=>{const on=mn.classList.toggle('on');bg.classList.toggle('on',on);bg.setAttribute('aria-expanded',on)});mn.addEventListener('click',()=>{mn.classList.remove('on');bg.classList.remove('on')});
+fetch('img/name.svg').then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml');['wm','wm2'].forEach(id=>{const g=document.getElementById(id);if(!g)return;g.innerHTML='';[...d.documentElement.children].forEach(c=>g.appendChild(document.importNode(c,true)))})}).catch(()=>{});
+// counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',t0=performance.now(),d=RM?0:1500;(function f(now){const p=d?Math.min(1,(now-t0)/d):1,v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=v.toLocaleString('en-US')+s;if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.4});io.observe($('#stats'));
+// range cards
+const RG=[['rect-duct','Galvanised rectangular',['Straight, beaded or cross-broken','Acoustically lined','Double-wall acoustic and thermal','TDF, TDC or slip-and-drive joints'],'products.html#f=dw'],['spiral-duct','Round and spiral',['Spiral pipe 100 to 1250 mm','Start collars and couplings','Tees, wyes and elbows','Reducers and square-to-round'],'products.html#p=spiral-duct'],['black-steel-duct','Black steel, welded',['Mild steel up to 4 mm','Continuous external MIG welds','Angle flanges, bolted and gasketed','Tapers, bends, offsets and breeches'],'products.html#p=black-steel-duct'],['tdf-flange','Flanges and joints',['TDF and TDC 35 mm flanges','Corner pieces and cleats','S and drive, standing S','Companion angles and slip-on flanges'],'#joints']];
+const rg=$('#rg');RG.forEach(([id,n,ls,href])=>{const p=KX_byId[id];const a=document.createElement('a');a.className='rc rv';a.href=href;a.innerHTML=`${KX_tile(p)}<h3>${n}</h3><ul>${ls.map(x=>`<li>${x}</li>`).join('')}</ul><div class="x">Explore<i>${AR}</i></div>`;rg.appendChild(a)});
+// ---------- schedule tool
+const IN=25.4;
+const TJ={1:{L:[[12,'26 ga · 0.6 mm',4.817,'T-5','—','Plain S slip, 24 ga'],[18,'26 ga · 0.6 mm',4.817,'T-10','B','Standing S 1 in. × 26 ga'],[30,'26 ga · 0.6 mm',4.817,'T-10','C','Standing S 1 in. × 22 ga'],[36,'26 ga · 0.6 mm',4.817,'T-12','D','Standing S 1½ in. × 22 ga'],[42,'26 ga · 0.6 mm',4.817,'T-12','E','Standing S 1½ in. × 20 ga'],[48,'24 ga · 0.7 mm',5.64,'T-12','E','Standing S 1½ in. × 22 ga'],[60,'24 ga · 0.7 mm',5.64,'T-13','F','Standing S 1⅝ in. × 22 ga + 1½ × ⅛ in. bar reinforcement'],[72,'22 ga · 0.8 mm',6.43,'T-22','H','Companion angle 1½ × 1½ × ⅛ in.'],[84,'20 ga · 1.0 mm',8.08,'T-22','I','Companion angle 1½ × 1½ × ⅛ in.'],[108,'18 ga · 1.3 mm',10.52,'T-22','I','Companion angle 1½ × 1½ × ¼ in.']],S:[[20,'T-1','Drive slip, 24 ga'],[30,'T-3','Drive slip, 24 ga + 1 × 1 × ⅛ in. angle reinforcement']]},
+2:{L:[[10,'26 ga · 0.6 mm',4.817,'T-5','—','Plain S slip, 24 ga'],[14,'26 ga · 0.6 mm',4.817,'T-10','B','Standing S 1 in. × 26 ga'],[22,'26 ga · 0.6 mm',4.817,'T-10','C','Standing S 1 in. × 22 ga'],[28,'26 ga · 0.6 mm',4.817,'T-12','D','Standing S 1½ in. × 22 ga'],[30,'26 ga · 0.6 mm',4.817,'T-12','E','Standing S 1½ in. × 20 ga'],[36,'24 ga · 0.7 mm',5.64,'T-12','E','Standing S 1½ in. × 20 ga'],[42,'24 ga · 0.7 mm',5.64,'T-13','F','Standing S 1⅝ in. × 22 ga + 1½ × ⅛ in. bar reinforcement'],[48,'22 ga · 0.8 mm',6.43,'T-13','G','Standing S 1⅝ in. × 20 ga + 1½ × ⅛ in. bar reinforcement'],[54,'20 ga · 1.0 mm',8.08,'T-13','H','Standing S 1⅝ in. × 18 ga + 1½ × ⅛ in. bar reinforcement'],[60,'18 ga · 1.3 mm',10.52,'T-13','H','Standing S 1⅝ in. × 18 ga + 1½ × ⅛ in. bar reinforcement'],[84,'18 ga · 1.3 mm',10.52,'T-22','I','Companion angle 1½ × 1½ × ¼ in.'],[96,'18 ga · 1.3 mm',10.52,'T-22','J','Companion angle 2 × 2 × ⅛ in.']],S:[[18,'T-1','Drive slip, 24 ga'],[30,'T-3','Drive slip, 24 ga + 1 × 1 × ⅛ in. angle reinforcement']]},
+3:{L:[[12,'26 ga · 0.6 mm',4.817,'T-10','B','Standing S 1 in. × 26 ga'],[18,'26 ga · 0.6 mm',4.817,'T-10','C','Standing S 1 in. × 22 ga'],[22,'24 ga · 0.7 mm',5.64,'T-12','D','Standing S 1½ in. × 22 ga'],[30,'24 ga · 0.7 mm',5.64,'T-12','E','Standing S 1½ in. × 20 ga'],[36,'22 ga · 0.8 mm',6.43,'T-13','F','Standing S 1⅝ in. × 22 ga + 1½ × ⅛ in. bar reinforcement'],[42,'22 ga · 0.8 mm',6.43,'T-13','G','Standing S 1⅝ in. × 20 ga + 1½ × ⅛ in. bar reinforcement'],[48,'20 ga · 1.0 mm',8.08,'T-13','H','Standing S 1⅝ in. × 18 ga + 1½ × ⅛ in. bar reinforcement'],[60,'18 ga · 1.3 mm',10.52,'T-14','I','Standing S 2⅛ in. × 20 ga + 2 × 2 × ⅛ in. angle reinforcement'],[72,'18 ga · 1.3 mm',10.52,'T-22','J','Companion angle 2 × 2 × ⅛ in.']],S:[[18,'T-1','Drive slip, 24 ga'],[30,'T-3','Drive slip, 24 ga + 1 × 1 × ⅛ in. angle reinforcement']]}};
+// workshop schedule (TDF/TDC): [max mm, thickness, connector, std length, reinforcement]
+const WS={low:[[600,'26 ga · 0.6 mm','Hemmed S slip T-6 on the width, drive slip T-1 on the depth','1225 mm','Not required'],[760,'22 ga · 0.8 mm','Standing S 1⅛ in. T-11 on the width, drive slip T-1 on the depth','1225 mm','Not required'],[1220,'22 ga · 0.8 mm','TDC-IH 35 mm roll-on flange, T-25 a/b, both sides','1150 mm','Not required'],[2030,'20 ga · 1.0 mm','TDC-IH 35 mm roll-on flange, T-25 a/b, both sides','1150 mm','Not required'],[99999,'18 ga · 1.2 mm','TDC-IH 35 mm roll-on flange, T-25 a/b, both sides','1150 mm','Intermediate angle 1 × 1 × ⅛ in. between joints, on width and depth over 80 in.']],
+ med:[[760,'22 ga · 0.8 mm','TDC-IH 35 mm roll-on flange, T-25 a/b, both sides','1150 mm','Not required'],[1500,'20 ga · 1.0 mm','TDC-IH 35 mm roll-on flange, T-25 a/b, both sides','1150 mm','Not required'],[99999,'18 ga · 1.2 mm','TDC-IH 35 mm roll-on flange, T-25 a/b, both sides','1150 mm','Intermediate angle 1 × 1 × ⅛ in. between joints']]};
+const pc=$('#pc'),wr=$('#wr'),wn=$('#wn'),wv=$('#wv'),out=$('#out');
+function sched(){const cls=pc.value,mm=Math.max(100,Math.min(2700,+wn.value||600)),inch=mm/IN;wv.textContent=`${mm} mm · ${inch.toFixed(1)} in.`;wr.value=mm;
+ const t=TJ[cls],row=t.L.find(r=>inch<=r[0]),sm=t.S.find(r=>inch<=r[0]),ws=(cls==='3'?WS.med:WS.low).find(r=>mm<=r[0]);
+ if(!row){out.innerHTML=`<div class="oc big"><small>Larger side ${mm} mm</small><b>Engineered case by case</b><span>Above ${t.L[t.L.length-1][0]} in. (${Math.round(t.L[t.L.length-1][0]*IN)} mm) at ${cls} in. w.g. the reinforcement is designed per run. Send the drawing and we return the schedule.</span></div>`;return}
+ out.innerHTML=`<div class="o2"><div class="oc big"><small>Sheet</small><b>${row[1]}</b><span>${row[2]} kg/m² nominal</span></div><div class="oc big"><small>Transverse joint, larger side</small><b>${row[3]}</b><span>Rigidity class ${row[4]} · joints every 4 ft</span></div></div>
+ <div class="oc"><small>Joint description</small><b style="font-size:18px">${row[5]}</b></div>
+ <div class="oc"><small>Smaller side</small><b style="font-size:18px">${sm?sm[1]+' · '+sm[2]:'Per the larger side'}</b></div>
+ <div class="oc"><small>Workshop schedule for ${mm} mm at ${cls==='3'?'medium':'low'} pressure</small><b style="font-size:18px">${ws[1]} · ${ws[2]}</b><span>Standard length ${ws[3]} · Extra reinforcement: ${ws[4]} · Longitudinal seam: ${mm>1220?'large':'small'} Pittsburgh lock</span></div>`}
+[pc,wn].forEach(e=>e.addEventListener('input',sched));wr.addEventListener('input',()=>{wn.value=wr.value;sched()});sched();
+// ---------- area estimator
+const ft=$('#ft'),aw=$('#aw'),ah=$('#ah'),al=$('#al'),al2=$('#al2'),aw2=$('#aw2'),ah2=$('#ah2'),ag=$('#ag'),aq=$('#aq'),aout=$('#aout'),fx=$('#fx'),r2=$('#r2'),r3=$('#r3');
+const FX={straight:'A = 2 (W + H) × L',elbow:'A = 2 (W + H) × (L1 + L2)',offset:'A = 2 (W + H) × (L1 + L2)',reducer:'A = 2 (W + H) × L, with W and H the average of the two ends',transition:'A = 2 (W + H) × L, with W and H the average of the two ends',tee:'A = 2 (W1 + H1) L1 + 2 (W2 + H2) L2'};
+function area(){const k=ft.value,W=+aw.value/1000,H=+ah.value/1000,L=+al.value/1000,L2=+al2.value/1000,W2=+aw2.value/1000,H2=+ah2.value/1000,g=+ag.value,q=Math.max(1,+aq.value||1);
+ r3.style.display=k==='tee'?'grid':'none';al2.parentElement.style.display=(k==='elbow'||k==='offset'||k==='tee')?'grid':'none';al2.previousSibling.textContent=k==='tee'?'Branch length L2 (mm)':'Second length L2 (mm)';
+ let A=0;if(k==='straight'||k==='reducer'||k==='transition')A=2*(W+H)*L;else if(k==='elbow'||k==='offset')A=2*(W+H)*(L+L2);else A=2*(W+H)*L+2*(W2+H2)*L2;
+ const kg=A*g;fx.textContent=FX[k]+' · weight = A × kg/m²';
+ aout.innerHTML=`<div class="o2"><div class="oc big"><small>Sheet area, one piece</small><b>${A.toFixed(2)} m²</b><span>${FX[k].split(',')[0]}</span></div><div class="oc big"><small>Weight, one piece</small><b>${kg.toFixed(1)} kg</b><span>at ${g} kg/m²</span></div></div><div class="oc big"><small>Total for ${q} piece${q>1?'s':''}</small><b>${(A*q).toFixed(2)} m² · ${(kg*q).toFixed(0)} kg</b><span>Add 10 to 15 % for seams, flanges and waste when ordering coil.</span></div>`}
+[ft,aw,ah,al,al2,aw2,ah2,ag,aq].forEach(e=>e.addEventListener('input',area));area();
+// ---------- fittings with line icons
+const S='fill="none" stroke="#101113" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+const FI=[['Reducer','Included angle 20° maximum on diverging flow, 30° on contracting flow.',`<svg viewBox="0 0 200 96" ${S}><path d="M20 20h60l60 14v28l-60 14H20z"/><path d="M20 20v56M80 20v56M140 34v28"/><path d="M150 48h30" stroke="#C8232C"/></svg>`,'rect-transition'],
+['Radius bend','Splitter vanes at a/3, a/4 and a/2, or a/8, a/3 and a/2 by width, to EN 1505.',`<svg viewBox="0 0 200 96" ${S}><path d="M30 86V46a26 26 0 0 1 26-26h114"/><path d="M90 86V64a8 8 0 0 1 8-8h72"/><path d="M60 86V56a13 13 0 0 1 13-13h97" stroke="#C8232C"/><path d="M30 86h60M170 20v36"/></svg>`,'radius-bend'],
+['Square-throat bend','Square bend with single or double-skin turning vanes for tight spaces.',`<svg viewBox="0 0 200 96" ${S}><path d="M30 86V20h140v40H90v26z"/><path d="M52 60l14-14M66 60l14-14M80 60l14-14" stroke="#C8232C"/></svg>`,'radius-bend'],
+['Tee','Straight-through run with a full-size branch, flanged on all three ends.',`<svg viewBox="0 0 200 96" ${S}><path d="M20 30h160v36H20z"/><path d="M80 30V10h40v20"/><path d="M20 30v36M180 30v36"/></svg>`,'duct-fittings'],
+['Offset','Angled 15° max, mitred 60° max, or radiused with a 150 mm minimum throat.',`<svg viewBox="0 0 200 96" ${S}><path d="M20 20h50l60 26h50v30h-50L70 50H20z"/><path d="M20 20v30M180 46v30"/></svg>`,'duct-fittings'],
+['Split bend and wye','Two take-offs at any angle, braced with cross-wise ribbing.',`<svg viewBox="0 0 200 96" ${S}><path d="M20 38h60l50-24h50"/><path d="M20 58h60l50 24h50"/><path d="M80 38v20M180 14v16M180 74v8"/></svg>`,'duct-fittings'],
+['Transition, rect to round','Rectangular trunk to spiral or flexible duct, tapered to keep the flow attached.',`<svg viewBox="0 0 200 96" ${S}><path d="M30 22h50l70 14v24l-70 14H30z"/><ellipse cx="150" cy="48" rx="8" ry="24"/><path d="M30 22v52"/></svg>`,'rect-transition'],
+['Take-off 45°','Branch entry at 45°, length W/4 and 100 mm minimum, sealed after fixing.',`<svg viewBox="0 0 200 96" ${S}><path d="M20 30h160v36H20z"/><path d="M70 30l30-24h40l-30 24" stroke="#C8232C"/></svg>`,'tap-offs'],
+['Take-off 90°','Straight branch, 100 mm long, clinch-lock or dovetail connection.',`<svg viewBox="0 0 200 96" ${S}><path d="M20 30h160v36H20z"/><path d="M85 30V8h30v22" stroke="#C8232C"/></svg>`,'tap-offs'],
+['Spin-in and flanged collars','Round collars for flexible and spiral branches, 85 and 118 mm long.',`<svg viewBox="0 0 200 96" ${S}><path d="M20 30h160v36H20z"/><path d="M100 30V10" /><ellipse cx="100" cy="10" rx="22" ry="5" stroke="#C8232C"/><path d="M78 10v20M122 10v20"/></svg>`,'start-collar'],
+['Splitter damper','Aerofoil blade on one to three rods by duct depth, set once at balancing.',`<svg viewBox="0 0 200 96" ${S}><path d="M20 30h160v36H20z"/><path d="M100 30l50 18-50 18" stroke="#C8232C"/><circle cx="100" cy="30" r="3"/></svg>`,'splitter-damper'],
+['Flexible connector','Fabric section between metal frames that isolates fan vibration from the duct.',`<svg viewBox="0 0 200 96" ${S}><path d="M20 28h50v40H20zM130 28h50v40h-50z"/><path d="M70 30c15 8 15 28 0 36M130 30c-15 8-15 28 0 36M70 48h60" stroke="#C8232C"/></svg>`,'flex-connector']];
+const fg=$('#fg');FI.forEach(([n,d,svg,id])=>{const el=document.createElement('article');el.className='fc rv';el.innerHTML=`${svg}<h3>${n}</h3><p>${d}</p><a href="products.html#p=${id}">In the catalogue <i>→</i></a>`;fg.appendChild(el)});
+// ---------- motion
+if(window.gsap&&window.ScrollTrigger&&!RM){gsap.registerPlugin(ScrollTrigger);document.documentElement.classList.add('gs');ScrollTrigger.batch('.rv',{start:'top 92%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1,ease:'power3.out',stagger:.07,overwrite:true})});gsap.from('.ht > *',{opacity:0,y:28,duration:1,ease:'power3.out',stagger:.09,delay:.1});gsap.from('.mzw',{opacity:0,y:30,scale:.98,duration:1.2,ease:'power3.out',delay:.25});setTimeout(()=>ScrollTrigger.refresh(),600)}
+})();
+</script>
+</body>
+</html>

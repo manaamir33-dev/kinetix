@@ -131,26 +131,26 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .sv:hover .x i{background:var(--ink);color:#fff;border-color:var(--ink);transform:rotate(-45deg)}
 /* projects */
 .pj{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
-.pc{position:relative;aspect-ratio:16/10.5;border-radius:var(--r);overflow:hidden;cursor:pointer;background:#ccc;color:#fff}
-.pc:nth-child(1){border-bottom-left-radius:var(--R)}
-.pc:nth-child(4){border-top-right-radius:var(--R)}
-.pc img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
-.pc:hover img,.pc.on img{transform:scale(1.05)}
-.pc .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,19,0) 40%,rgba(16,17,19,.85))}
-.pc .tg{position:absolute;left:16px;top:16px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center}
-.pc .tx{position:absolute;left:22px;right:80px;bottom:20px}
-.pc h3{font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.02em}
-.pc .tx span{display:block;font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
-.pc .x{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
-.pc .x svg{width:15px;height:15px}
-.pc:hover .x{transform:rotate(-45deg);background:var(--red);color:#fff}
-.pc ul{position:absolute;left:22px;right:22px;bottom:22px;list-style:none;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s;font-size:13.5px;line-height:1.5}
-.pc ul li{padding-left:14px;position:relative}
-.pc ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--red)}
-.pc.on .ov{background:linear-gradient(180deg,rgba(16,17,19,.1),rgba(16,17,19,.92) 60%)}
-.pc.on .tx{opacity:0}
-.pc.on ul{opacity:1;transform:none}
-.pc.on .x{transform:rotate(45deg)}
+.pjc{position:relative;aspect-ratio:16/10.5;border-radius:var(--r);overflow:hidden;cursor:pointer;background:#ccc;color:#fff}
+.pjc:nth-child(1){border-bottom-left-radius:var(--R)}
+.pjc:nth-child(4){border-top-right-radius:var(--R)}
+.pjc img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.pjc:hover img,.pjc.on img{transform:scale(1.05)}
+.pjc .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,17,19,0) 40%,rgba(16,17,19,.85))}
+.pjc .tg{position:absolute;left:16px;top:16px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center}
+.pjc .tx{position:absolute;left:22px;right:80px;bottom:20px}
+.pjc h3{font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.02em}
+.pjc .tx span{display:block;font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
+.pjc .x{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.pjc .x svg{width:15px;height:15px}
+.pjc:hover .x{transform:rotate(-45deg);background:var(--red);color:#fff}
+.pjc ul{position:absolute;left:22px;right:22px;bottom:22px;list-style:none;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s;font-size:13.5px;line-height:1.5}
+.pjc ul li{padding-left:14px;position:relative}
+.pjc ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.pjc.on .ov{background:linear-gradient(180deg,rgba(16,17,19,.1),rgba(16,17,19,.92) 60%)}
+.pjc.on .tx{opacity:0}
+.pjc.on ul{opacity:1;transform:none}
+.pjc.on .x{transform:rotate(45deg)}
 .dir{margin-top:16px;border-radius:var(--R) var(--r) var(--r) var(--r);padding:clamp(28px,4vw,52px);display:none}
 .dir.on{display:block}
 .dg{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:8px}
@@ -218,9 +218,15 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 .ov2 .pill{margin-top:26px}
 /* reveal */
 .gs .rv{opacity:0;transform:translateY(26px)}
+.dwp{border-radius:var(--r) var(--r) var(--r) var(--R);padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.dwi{aspect-ratio:4/3.2;border-radius:var(--r) var(--r) var(--R) var(--r);overflow:hidden}
+.dwi img{width:100%;height:100%;object-fit:cover}
+.dws{display:flex;gap:28px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.dws b{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em}
+.dws span{font-size:12.5px;color:rgba(242,242,240,.65)}
 /* responsive */
-@media(max-width:1040px){.cats{grid-template-columns:repeat(2,1fr)}.dg{grid-template-columns:repeat(3,1fr)}.why,.ct,.qb{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:860px){.hg{grid-template-columns:1fr}.hero{padding-top:104px}.nv{display:none}.bg{display:grid}.hd .pill{display:none}.pj{grid-template-columns:1fr}.pc:nth-child(4){border-top-right-radius:var(--r)}.pc:nth-child(1){border-bottom-left-radius:var(--R)}.dg{grid-template-columns:1fr 1fr}.cf{grid-template-columns:1fr}.qi{aspect-ratio:4/3}.sv{flex-basis:78vw}.mzw{aspect-ratio:4/3.6}h2{max-width:none}}
+@media(max-width:1040px){.dwp{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.dg{grid-template-columns:repeat(3,1fr)}.why,.ct,.qb{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.hero{padding-top:104px}.nv{display:none}.bg{display:grid}.hd .pill{display:none}.pj{grid-template-columns:1fr}.pjc:nth-child(4){border-top-right-radius:var(--r)}.pjc:nth-child(1){border-bottom-left-radius:var(--R)}.dg{grid-template-columns:1fr 1fr}.cf{grid-template-columns:1fr}.qi{aspect-ratio:4/3}.sv{flex-basis:78vw}.mzw{aspect-ratio:4/3.6}h2{max-width:none}}
 @media(max-width:560px){.cats{grid-template-columns:1fr 1fr;gap:10px}.cat{padding:8px 8px 12px;gap:8px}.cat p{display:none}.cat h3{font-size:14.5px;margin:4px 4px 0}.cat .x{margin:auto 4px 0;padding-top:6px}.cat .x i{width:32px;height:32px}.cat .x span{font-size:12px}.cat.rfqc{grid-column:1/-1;padding:22px 20px}.cat.rfqc p{display:block}.dg{grid-template-columns:1fr}.stats{gap:14px}.hn .ab{display:none}.cnt .bar{display:none}.hk{max-width:calc(100% - 120px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;line-height:42px;padding-left:28px}.hk::before{position:absolute;left:12px;top:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gs .rv{opacity:1;transform:none}}
 </style>
@@ -228,10 +234,10 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 <body>
 <header class="hd" id="hd"><div class="wrap">
  <a class="lg" href="#top" aria-label="KINETIX home"><img src="img/emblem.png" alt="" width="42" height="42"><svg id="wm" viewBox="10.6 19.4 686.6 118" aria-hidden="true"></svg></a>
- <nav class="nv" aria-label="Main"><a href="#products">Products</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#chairman">Chairman</a><a href="#contact">Contact</a></nav>
+ <nav class="nv" aria-label="Main"><a href="#products">Products</a><a href="ductwork.html">Ductwork</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
  <div class="ha"><a class="rq ab" href="products.html#rfq" aria-label="RFQ list"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><b>0</b></a><a class="pill r s" href="#contact">Send drawings<i></i></a><button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><span></span></button></div>
 </div></header>
-<div class="mn" id="mn"><a href="#products">Products</a><a href="products.html">Full catalogue</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#chairman">Chairman</a><a href="#contact">Contact</a></div>
+<div class="mn" id="mn"><a href="#products">Products</a><a href="products.html">Full catalogue</a><a href="ductwork.html">Ductwork</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#chairman">Chairman</a><a href="#contact">Contact</a></div>
 
 <main id="top">
 <section class="hero"><div class="wrap">
@@ -253,9 +259,17 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 </div></section>
 
 <section class="sec" id="products"><div class="wrap">
- <div class="sh rv"><div><span class="lab">Products</span><h2>Every part of the system, <em>by category.</em></h2></div><a class="pill o" href="products.html">Full catalogue · 42 products<i></i></a></div>
+ <div class="sh rv"><div><span class="lab">Products</span><h2>Every part of the system, <em>by category.</em></h2></div><a class="pill o" href="products.html">Full catalogue · <span id="pcount">75</span> products<i></i></a></div>
  <div class="cats" id="cats"></div>
 </div></section>
+
+<section class="sec" id="ductwork" style="padding-top:0"><div class="wrap"><div class="dwp dark rv">
+ <div class="dwt"><span class="lab">Fabricated in-house</span><h2>Our own sheet-metal <em>workshop.</em></h2><p class="lead">Rectangular, round, lined, double-wall and black steel ductwork, cut and formed on our own lines to SMACNA and DW/144, with every fitting and joint the run needs. Check the gauge and joint for any duct size, or estimate the sheet a piece takes.</p>
+  <div class="hb"><a class="pill w" href="ductwork.html">Ductwork engineering<i></i></a><a class="pill g" href="ductwork.html#tool">Construction schedule tool<i></i></a></div>
+  <div class="dws"><div><b>150 t</b><span>per month</span></div><div><b>25+</b><span>machines</span></div><div><b>4</b><span>pressure classes</span></div></div>
+ </div>
+ <div class="dwi"><img src="img/family.jpg" alt="Galvanised duct sections in the KINETIX workshop" loading="lazy"></div>
+</div></div></section>
 
 <section class="sec" id="services" style="padding-top:0"><div class="wrap">
  <div class="sh rv"><div><span class="lab">Services</span><h2>One partner, <em>seven services.</em></h2></div><div class="arr"><button class="ab" id="sp" aria-label="Scroll back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="ab" id="sn" aria-label="Scroll forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
@@ -303,7 +317,7 @@ p.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mu);max-width:48ch;margin-to
 
 <footer class="ft"><div class="wrap">
  <a class="lg" href="#top"><img src="img/emblem.png" alt="" width="42" height="42"><svg id="wm2" viewBox="10.6 19.4 686.6 118" aria-hidden="true"></svg></a>
- <nav aria-label="Footer"><a href="#products">Products</a><a href="products.html">Catalogue</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
+ <nav aria-label="Footer"><a href="#products">Products</a><a href="products.html">Catalogue</a><a href="ductwork.html">Ductwork</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
  <small>© KINETIX · Engineering the perfect flow</small>
 </div></footer>
 <a class="wa" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg></a>
@@ -334,7 +348,7 @@ const DIR={'Commercial':['Arkan Plaza','Cairo Festival City Mall','Point 90 Mall
 'Madinaty, El Shorouk and El Obour':['Madinaty','El Rehab','Taj Sultan','El Borouj','El Borouj Al Patio','Wasel El Shorouk','Maadi View','Dar Misr','Amorada Park View','Rawdat El Obour','Gardenia City','Garden Home','Green 5','Ashgar Darna','Ashgar Heights']};
 const FAMREP={dw:'rect-duct',fn:'inline-fan',ao:'ceiling-diffuser',dl:'fsd',in:'glass-wool',eq:'ducted-unit',hs:'kitchen-hood'};
 // ---- categories
-const cats=$('#cats');
+const cats=$('#cats');$('#pcount').textContent=window.KX_P.length;
 window.KX_FAM.forEach(([id,name,desc])=>{const n=window.KX_P.filter(p=>p.f===id).length,p=window.KX_byId[FAMREP[id]];const a=document.createElement('a');a.className='cat rv';a.href='products.html#f='+id;a.innerHTML=window.KX_tile(p)+`<h3>${name}</h3><p>${desc}</p><div class="x"><span>${n} products</span><i>${AR}</i></div>`;cats.appendChild(a)});
 const rc=document.createElement('a');rc.className='cat rfqc rv';rc.href='products.html#rfq';rc.innerHTML=`<h3>Need a quote? <em>Build an RFQ list.</em></h3><p>Add any products with quantities and send the whole list in one WhatsApp message or email.</p><a class="pill w s" href="products.html#rfq">Open the catalogue<i>${AR}</i></a>`;cats.appendChild(rc);
 // ---- services
@@ -348,7 +362,7 @@ svd.addEventListener('click',e=>{if(e.target.closest('[data-x]'))closeSv()});doc
 document.querySelectorAll('[data-sv]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openSv(+a.dataset.sv)}));
 // ---- projects
 const pj=$('#pj'),TYPE=['Retail','Mixed use','Business district','Residential'];
-CS.forEach((c,i)=>{const d=document.createElement('article');d.className='pc rv';d.tabIndex=0;d.innerHTML=`<img src="${c[2]}" alt="" loading="lazy"><div class="ov"></div><span class="tg">${TYPE[i]}</span><div class="tx"><h3>${c[0]}</h3><span>${c[1]}</span></div><ul>${c[3].map(t=>`<li>${t}</li>`).join('')}</ul><span class="x">${AR}</span>`;d.addEventListener('click',()=>{document.querySelectorAll('.pc.on').forEach(o=>o!==d&&o.classList.remove('on'));d.classList.toggle('on')});d.addEventListener('keydown',e=>{if(e.key==='Enter'){d.classList.toggle('on')}});pj.appendChild(d)});
+CS.forEach((c,i)=>{const d=document.createElement('article');d.className='pjc rv';d.tabIndex=0;d.innerHTML=`<img src="${c[2]}" alt="" loading="lazy"><div class="ov"></div><span class="tg">${TYPE[i]}</span><div class="tx"><h3>${c[0]}</h3><span>${c[1]}</span></div><ul>${c[3].map(t=>`<li>${t}</li>`).join('')}</ul><span class="x">${AR}</span>`;d.addEventListener('click',()=>{document.querySelectorAll('.pjc.on').forEach(o=>o!==d&&o.classList.remove('on'));d.classList.toggle('on')});d.addEventListener('keydown',e=>{if(e.key==='Enter'){d.classList.toggle('on')}});pj.appendChild(d)});
 const dg=$('#dg');Object.entries(DIR).forEach(([k,v])=>{const d=document.createElement('div');d.innerHTML=`<h4><b>${v.length}</b>${k}</h4><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul>`;dg.appendChild(d)});
 const dall=$('#dall'),dir=$('#dir');dall.addEventListener('click',()=>{const on=dir.classList.toggle('on');dall.firstChild.textContent=on?'Close the index':'Explore all 71';if(on&&window.ScrollTrigger)ScrollTrigger.refresh()});
 // ---- counters
