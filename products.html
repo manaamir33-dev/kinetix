@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products — KINETIX</title>
+<meta name="claude:search" content="KINETIX HVAC product catalogue: 42 products in seven families (ductwork, fans and blowers, air outlets, dampers and louvers, insulation and acoustics, equipment, hoods and supports) with specifications, filters, search, product detail pages and an RFQ list sent by WhatsApp or email.">
+<meta name="description" content="KINETIX product catalogue: ductwork, fans, air outlets, dampers, insulation, equipment and hoods, with an RFQ list you send in one request.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kx.css">
+<style>
+@font-face{font-family:MontO;src:url(fonts/montserrat-black-outline.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--bg:#0E0F10;--sf:#151617;--sf2:#1C1D1F;--tx:#F2F2F0;--mu:rgba(242,242,240,.62);--ln:rgba(242,242,240,.14);--red:#C8232C;--deep:#7A1017;--lg:#ECECEA;--dk:#121314;--w:1320px;--gx:clamp(20px,5vw,72px);--cut:clamp(34px,5vw,84px)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,sans-serif;font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(var(--w),100% - 2*var(--gx));margin-inline:auto;position:relative}
+.lab{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);display:inline-flex;gap:14px;align-items:center}
+.lab i{font-style:normal;color:var(--tx);white-space:nowrap}.lab i::before{content:"[ "}.lab i::after{content:" ]"}.light .lab i{color:var(--dk)}
+h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing:-.035em;text-transform:uppercase;margin-top:18px}
+.o{font-family:MontO,Montserrat,system-ui,sans-serif;color:transparent;-webkit-text-stroke:1.6px var(--tx)}.light .o{-webkit-text-stroke-color:var(--dk)}
+.nofo .o{color:var(--bg);-webkit-text-stroke-width:3px;paint-order:stroke fill}.nofo .light .o{color:var(--lg)}
+.sec{padding:clamp(80px,10vw,150px) 0;position:relative}.light{background:var(--lg);color:var(--dk)}.light .lab{color:rgba(18,19,20,.55)}
+.t{font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:var(--mu);max-width:60ch}.light .t{color:rgba(18,19,20,.72)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;background:var(--red);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.btn::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.14);transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}.btn:hover::after{transform:none}
+.btn.g{background:transparent;border:1.5px solid rgba(242,242,240,.35)}.btn.g::after{background:rgba(242,242,240,.1)}.light .btn.g{border-color:rgba(18,19,20,.5);color:var(--dk)}.light .btn.g::after{background:rgba(18,19,20,.08)}
+.cutL{clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);margin-top:calc(-1*var(--cut));padding-top:calc(var(--cut) + clamp(70px,9vw,130px))}
+.cutR{clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%);margin-top:calc(-1*var(--cut));padding-top:calc(var(--cut) + clamp(70px,9vw,130px))}
+.nt{clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,0 100%)}
+.ntb{clip-path:polygon(0 0,100% 0,100% 100%,46px 100%,0 calc(100% - 46px))}
+.gl{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(242,242,240,.045) 1px,transparent 1px) 0 0/calc(100%/6) 100%}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:70}
+.gs .rv{opacity:0;transform:translateY(34px)}.gs .wipe{clip-path:inset(0 100% 0 0)}.gs .ln{transform:scaleX(0);transform-origin:left}
+.ln{height:1px;background:var(--ln);display:block}.light .ln{background:rgba(18,19,20,.18)}
+@media(pointer:fine){body,a,button,.si,.cc,.sx{cursor:none}.cur{position:fixed;left:0;top:0;z-index:99;pointer-events:none;mix-blend-mode:difference}.cur i{position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}.cur b{position:absolute;width:38px;height:38px;border:1px solid rgba(255,255,255,.8);border-radius:50%;transform:translate(-50%,-50%);transition:width .35s,height .35s,background .35s}.cur.h b{width:70px;height:70px;background:rgba(255,255,255,.18);border-color:transparent}}
+@media(pointer:coarse){.cur{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div><div class="gl" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"><i></i><b></b></div>
+
+<!-- ===== header ===== -->
+<style>
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,padding .4s;padding:24px 0}
+.hd.sc{background:rgba(14,15,16,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 0;border-bottom:1px solid var(--ln)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.lk{display:flex;align-items:center;gap:12px}.lk img{width:40px;height:40px}.lk svg{height:30px;width:auto;color:#fff}
+.nav{display:none;gap:34px;font-weight:600;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase}.nav a{opacity:.72;transition:opacity .2s;position:relative;padding:6px 0}.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.nav a:hover{opacity:1}.nav a:hover::after{transform:none}
+.hd .btn{min-height:44px;padding:0 18px;font-size:13px}
+.bg{display:flex;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center}.bg i{width:22px;height:2px;background:#fff;display:block;transition:transform .3s,opacity .3s}
+.mn{position:fixed;inset:0;background:var(--bg);z-index:49;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gx);gap:8px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}.mn.on{transform:none}
+.mn a{font-weight:900;font-size:clamp(40px,11vw,64px);letter-spacing:-.03em;text-transform:uppercase;line-height:1.05;border-bottom:1px solid var(--ln);padding:14px 0;display:flex;gap:18px;align-items:baseline}.mn a small{font:600 12px "JetBrains Mono",monospace;color:var(--mu)}
+@media(min-width:900px){.nav{display:flex}.bg{display:none}}
+</style>
+<header class="hd" id="hd"><div class="wrap">
+<a class="lk" href="index.html" aria-label="KINETIX home"><img src="img/emblem.png" alt=""><svg viewBox="10.6 19.4 686.6 118"><use href="#wm"/></svg></a>
+<nav class="nav"><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="products.html" style="opacity:1">Products</a><a href="index.html#projects">Projects</a><a href="index.html#process">Process</a><a href="index.html#why">Why KINETIX</a><a href="index.html#contact">Contact</a></nav>
+<div style="display:flex;gap:10px;align-items:center"><a class="btn" href="index.html#contact" style="display:none" id="hcta" data-x>Send your drawings</a><a class="rq mg" href="products.html#rfq" aria-label="RFQ list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6h13l-1.5 8h-10zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg><b>0</b></a><button class="bg" id="bg" aria-label="Menu"><i></i><i></i><i></i></button></div>
+</div></header>
+<div class="mn" id="mn"><a href="index.html#about"><small>01</small>About</a><a href="index.html#services"><small>02</small>Services</a><a href="products.html"><small>03</small>Products</a><a href="index.html#projects"><small>04</small>Projects</a><a href="index.html#process"><small>05</small>Process</a><a href="index.html#why"><small>06</small>Why KINETIX</a><a href="index.html#contact"><small>07</small>Contact</a></div>
+<svg width="0" height="0" style="position:absolute"><defs><g id="wm"><use href="img/name.svg#x"/></g></defs></svg>
+
+
+<!-- ===== catalogue hero ===== -->
+<style>
+.ch{padding:150px 0 70px;background:var(--sf);border-bottom:1px solid var(--ln);position:relative;overflow:hidden}
+.ch h1{font-weight:900;font-size:clamp(40px,6.4vw,88px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin-top:18px}
+.ch .t{margin-top:22px}
+.chg{position:absolute;right:-6%;top:-10%;width:48%;aspect-ratio:1;border:1px solid var(--ln);transform:rotate(12deg);pointer-events:none}.chg::before{content:"";position:absolute;inset:14%;border:1px solid var(--ln)}
+@media(max-width:899px){.ch{padding-top:120px}}
+</style>
+<section class="ch"><div class="chg" aria-hidden="true"></div><div class="wrap">
+<div class="rv"><span class="lab"><i>Catalogue</i>42 products · 7 families</span><h1>Every part<br><span class="o">of the system.</span></h1><p class="t">Ducts, fans, air outlets, dampers, insulation and equipment, fabricated or selected to the project specification and supplied with the installation or on their own. Search, filter, add to your RFQ list and send it in one request.</p></div>
+<div class="fl rv" id="fl"></div>
+<div class="srch rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search by name, code or application" autocomplete="off" aria-label="Search products"></div>
+<p class="fdesc" id="fdesc"></p>
+</div></section>
+
+<!-- ===== grid ===== -->
+<section class="sec" id="cat" style="padding-top:20px"><div class="wrap">
+<div class="stat" id="stat" role="status"></div>
+<div class="pg" id="pg"></div>
+</div></section>
+
+<!-- ===== cta ===== -->
+<style>.cta{background:var(--lg);color:var(--dk)}.cta .wrap{display:grid;gap:26px}.cta h2{font-size:clamp(30px,4.2vw,56px)}.cta .t{color:rgba(18,19,20,.72)}@media(min-width:900px){.cta .wrap{grid-template-columns:1.2fr .8fr;align-items:center}}</style>
+<section class="sec cta cutL"><div class="wrap">
+<div class="rv"><span class="lab"><i>RFQ</i>One list, one quotation</span><h2>Send the whole list,<br><span class="o">get one priced offer.</span></h2><p class="t" style="margin-top:18px">Add every product your project needs, then send the list with your drawings and quantities. Our estimation team returns a technical review and a priced offer on the complete package.</p></div>
+<div class="rv" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn mg" type="button" data-rfq>Open my RFQ list</button><a class="btn g mg" href="index.html#contact">Send drawings instead</a></div>
+</div></section>
+
+<!-- ===== detail overlay ===== -->
+<div class="pd" id="pd" role="dialog" aria-modal="true" aria-label="Product details"><button class="pdc" id="pdc" type="button" aria-label="Close">×</button><div class="pdw" id="pdw"></div></div>
+
+<!-- ===== footer ===== -->
+<style>
+.ft{padding:70px 0 110px;border-top:1px solid var(--ln);overflow:hidden}
+.big{width:100%;height:auto;display:block;color:#fff}.big .st{fill:none;stroke:#fff;stroke-width:1.4}
+.fr{display:grid;gap:22px;margin-top:40px;padding-top:28px;border-top:1px solid var(--ln)}.fr small{color:var(--mu);font-size:12px;font-family:"JetBrains Mono",monospace;letter-spacing:.06em}
+.fr nav{display:flex;flex-wrap:wrap;gap:22px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}.fr nav a{opacity:.7}.fr nav a:hover{opacity:1}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 10px 30px rgba(200,35,44,.45);transition:transform .25s}.wa:hover{transform:scale(1.06)}
+@media(min-width:900px){.ft{padding-bottom:70px}.fr{grid-template-columns:auto 1fr auto;align-items:center}}
+</style>
+<footer class="ft"><div class="wrap">
+<svg class="big" id="big" viewBox="10.6 19.4 686.6 118" aria-hidden="true"></svg>
+<div class="fr"><small>Engineering the perfect flow</small><nav><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="products.html">Products</a><a href="index.html#projects">Projects</a><a href="index.html#process">Process</a><a href="index.html#why">Why KINETIX</a><a href="index.html#contact">Contact</a></nav><small>© 2027 KINETIX · Cairo, Egypt</small></div>
+</div></footer>
+<a class="wa" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.4c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.2-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6z"/></svg></a>
+
+
+<script src="catalog.js"></script>
+<script src="kx-shared.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches||/noan/.test(location.search),P=KX_P,FAM=KX_FAM,esc=KX_esc;
+// ---- header, menu, progress (same as home)
+const hd=$('#hd'),prog=$('#prog');function onScroll(){hd.classList.toggle('sc',scrollY>40);prog.style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'}addEventListener('scroll',onScroll,{passive:true});onScroll();
+const mn=$('#mn'),bg=$('#bg');bg.addEventListener('click',()=>{mn.classList.toggle('on');document.body.style.overflow=mn.classList.contains('on')?'hidden':''});mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('on');document.body.style.overflow=''}));
+fetch('img/name.svg').then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml'),g=document.getElementById('wm'),big=document.getElementById('big');g.innerHTML='';[...d.documentElement.children].forEach(c=>{g.appendChild(document.importNode(c,true));const k=document.importNode(c,true);if(k.getAttribute('fill')==='currentColor'){k.setAttribute('class','st');k.removeAttribute('fill')}big.appendChild(k)});g.querySelectorAll('[fill="currentColor"]').forEach(p=>p.setAttribute('fill','#fff'))}).catch(()=>{});
+if(document.fonts&&document.fonts.load){document.fonts.load('900 20px MontO').then(f=>{if(!f.length)document.documentElement.classList.add('nofo')}).catch(()=>document.documentElement.classList.add('nofo'))}
+// ---- filters + grid
+let fam='all',q='';
+const fl=$('#fl'),pg=$('#pg'),stat=$('#stat'),fdesc=$('#fdesc');
+fl.innerHTML=`<button type="button" data-f="all" aria-pressed="true">All products <em>${P.length}</em></button>`+FAM.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="false">${f[1]} <em>${P.filter(p=>p.f===f[0]).length}</em></button>`).join('');
+function match(p){if(fam!=='all'&&p.f!==fam)return false;if(!q)return true;const h=[p.n,p.code,p.s,...p.q.flat(),...p.ap,KX_famName[p.f]].join(' ').toLowerCase();return q.split(/\s+/).every(w=>h.includes(w))}
+function draw(){const L=P.filter(match);pg.innerHTML=L.map(p=>KX_card(p)).join('');stat.textContent=`${L.length} product${L.length===1?'':'s'} shown${fam!=='all'?' · '+KX_famName[fam]:''}${q?' · “'+q+'”':''}`;const f=FAM.find(x=>x[0]===fam);fdesc.textContent=f?f[2]:'';fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fam));KX_tilt(pg);if(window.gsap&&!RM){gsap.fromTo(pg.children,{opacity:0,y:24},{opacity:1,y:0,duration:.7,stagger:.05,ease:'power3.out',overwrite:true})}}
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fam=b.dataset.f;history.replaceState(null,'',fam==='all'?'#':'#f='+fam);draw()});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw()});
+// ---- detail
+const pd=$('#pd'),pdw=$('#pdw');
+function open(id){const p=KX_byId[id];if(!p)return;pdw.innerHTML=`<div class="pdh"><div>${KX_tile(p)}</div><div class="pdi"><span class="lab"><i>${KX_famName[p.f]}</i>${p.code}</span><h2>${esc(p.n)}</h2><p class="t">${esc(p.s)}</p><dl>${p.q.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="pdb"><button type="button" class="btn mg" data-add="${p.id}">Add to RFQ</button><button type="button" class="btn g mg" data-rfq>Open RFQ list</button></div></div></div>
+<div class="pds"><div class="wide"><h3>Overview</h3><p class="t" style="max-width:none">${esc(p.o)}</p></div><div><h3>Key features</h3><ul>${p.ft.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Typical applications</h3><ul>${p.ap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="wide"><h3>Specifications</h3><table class="spt"><tbody>${p.sp.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}<tr><th>Scope of supply</th><td>Supply and install, or supply only, to the consultant specification</td></tr></tbody></table></div></div>
+<div class="pdr"><span class="lab"><i>Related</i>Often specified with ${esc(p.n)}</span><div class="pg">${p.rel.map(r=>KX_byId[r]).filter(Boolean).map(r=>KX_card(r)).join('')}</div></div>`;
+ pd.classList.add('on');pd.scrollTop=0;document.body.style.overflow='hidden';KX_tilt(pdw);history.replaceState(null,'','#p='+id);document.title=p.n+' — KINETIX';if(window.gsap&&!RM)gsap.fromTo(pdw.children,{opacity:0,y:30},{opacity:1,y:0,duration:.8,stagger:.08,ease:'power3.out'})}
+function close(){pd.classList.remove('on');document.body.style.overflow='';history.replaceState(null,'',fam==='all'?'#':'#f='+fam);document.title='Products — KINETIX'}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();open(o.dataset.open);return}if(e.target.closest('#pdc')){close();return}if(e.target.closest('[data-rfq]')){e.preventDefault();KX_openRfq()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pd.classList.contains('on'))close()});
+// ---- hash routing
+function route(){const h=location.hash.slice(1);const m=h.match(/^p=([\w-]+)/),f=h.match(/^f=(\w+)/);if(f&&FAM.some(x=>x[0]===f[1])){fam=f[1];draw()}else if(h==='rfq'){draw();KX_openRfq()}else draw();if(m)open(m[1])}
+route();addEventListener('hashchange',route);
+// ---- cursor + magnetic
+if(matchMedia('(pointer:fine)').matches&&!RM){const cu=$('#cur');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cu.firstElementChild.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`},{passive:true});(function f(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;cu.lastElementChild.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(f)})();document.addEventListener('mouseover',e=>{cu.classList.toggle('h',!!e.target.closest('a,button,.pt'))});
+ document.querySelectorAll('.mg').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.22}px)`});el.addEventListener('mouseleave',()=>{el.style.transform=''})})}
+// ---- reveals
+if(window.gsap&&window.ScrollTrigger&&!RM){gsap.registerPlugin(ScrollTrigger);document.documentElement.classList.add('gs');ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1,ease:'power3.out',stagger:.08,overwrite:true})});const st=document.querySelector('#big .st');}
+})();
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@
 <meta name="description" content="KINETIX is an Egyptian HVAC engineering contractor for concealed air conditioning, ductwork and ventilation. Study first, then supply, installation and care.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kx.css">
 <style>
 @font-face{font-family:MontO;src:url(fonts/montserrat-black-outline.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{--bg:#0E0F10;--sf:#151617;--sf2:#1C1D1F;--tx:#F2F2F0;--mu:rgba(242,242,240,.62);--ln:rgba(242,242,240,.14);--red:#C8232C;--deep:#7A1017;--lg:#ECECEA;--dk:#121314;--w:1320px;--gx:clamp(20px,5vw,72px);--cut:clamp(34px,5vw,84px)}
@@ -16,7 +17,7 @@ body{background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,sans-
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{width:min(var(--w),100% - 2*var(--gx));margin-inline:auto;position:relative}
 .lab{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);display:inline-flex;gap:14px;align-items:center}
-.lab i{font-style:normal;color:var(--tx)}.lab i::before{content:"[ "}.lab i::after{content:" ]"}.light .lab i{color:var(--dk)}
+.lab i{font-style:normal;color:var(--tx);white-space:nowrap}.lab i::before{content:"[ "}.lab i::after{content:" ]"}.light .lab i{color:var(--dk)}
 h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing:-.035em;text-transform:uppercase;margin-top:18px}
 .o{font-family:MontO,Montserrat,system-ui,sans-serif;color:transparent;-webkit-text-stroke:1.6px var(--tx)}.light .o{-webkit-text-stroke-color:var(--dk)}
 .nofo .o{color:var(--bg);-webkit-text-stroke-width:3px;paint-order:stroke fill}.nofo .light .o{color:var(--lg)}
@@ -56,10 +57,10 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 </style>
 <header class="hd" id="hd"><div class="wrap">
 <a class="lk" href="#top" aria-label="KINETIX home"><img src="img/emblem.png" alt=""><svg viewBox="10.6 19.4 686.6 118"><use href="#wm"/></svg></a>
-<nav class="nav"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
-<div style="display:flex;gap:10px;align-items:center"><a class="btn" href="#contact" style="display:none" id="hcta">Send your drawings</a><button class="bg" id="bg" aria-label="Menu"><i></i><i></i><i></i></button></div>
+<nav class="nav"><a href="#about">About</a><a href="#services">Services</a><a href="products.html">Products</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
+<div style="display:flex;gap:10px;align-items:center"><a class="btn" href="#contact" style="display:none" id="hcta">Send your drawings</a><a class="rq mg" href="products.html#rfq" aria-label="RFQ list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6h13l-1.5 8h-10zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg><b>0</b></a><button class="bg" id="bg" aria-label="Menu"><i></i><i></i><i></i></button></div>
 </div></header>
-<div class="mn" id="mn"><a href="#about"><small>01</small>About</a><a href="#services"><small>02</small>Services</a><a href="#projects"><small>03</small>Projects</a><a href="#process"><small>04</small>Process</a><a href="#why"><small>05</small>Why KINETIX</a><a href="#contact"><small>06</small>Contact</a></div>
+<div class="mn" id="mn"><a href="#about"><small>01</small>About</a><a href="#services"><small>02</small>Services</a><a href="products.html"><small>03</small>Products</a><a href="#projects"><small>04</small>Projects</a><a href="#process"><small>05</small>Process</a><a href="#why"><small>06</small>Why KINETIX</a><a href="#contact"><small>07</small>Contact</a></div>
 <svg width="0" height="0" style="position:absolute"><defs><g id="wm"><use href="img/name.svg#x"/></g></defs></svg>
 
 <!-- ===== hero: mosaic slider ===== -->
@@ -167,6 +168,13 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 </div>
 </div></section>
 
+<!-- ===== products teaser ===== -->
+<style>.ptz{background:var(--bg);border-top:1px solid var(--ln)}.ptz .hd2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}.ptz .pg{margin-top:48px}.fams{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.fams a{font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;border:1px solid var(--ln);padding:9px 12px;transition:border-color .3s,background .3s}.fams a:hover{background:#fff;color:var(--dk);border-color:#fff}</style>
+<section class="sec ptz" id="products"><div class="wrap">
+<div class="hd2 rv"><div><span class="lab"><i>03</i>Products</span><h2>Every part of<br><span class="o">the system.</span></h2><p class="t" style="margin-top:22px">Ducts, fans, outlets, dampers, insulation and equipment, supplied with the installation or on their own. Add what you need to an RFQ list and send it in one request.</p><div class="fams" id="fams"></div></div><a class="btn g mg" href="products.html">View the full catalogue</a></div>
+<div class="pg" id="ptz"></div>
+</div></section>
+
 <!-- ===== projects ===== -->
 <style>
 .fp{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}.fp div{border-top:1px solid var(--ln);padding-top:16px}.fp b{font-weight:900;font-size:clamp(34px,4vw,56px);letter-spacing:-.05em;line-height:.9;display:block}.fp b.r{color:var(--red)}.fp span{font-size:13px;color:var(--mu);display:block;margin-top:8px}
@@ -181,9 +189,9 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 @media(min-width:900px){.fp{grid-template-columns:repeat(5,1fr)}.cs{grid-template-columns:repeat(2,1fr);padding-bottom:56px}.cs .cc:nth-child(even){margin-top:56px}}
 </style>
 <section class="sec" id="projects" style="background:var(--sf)"><div class="wrap">
-<div class="rv"><span class="lab"><i>03</i>Projects</span><h2>71 developments,<br><span class="o">Greater Cairo.</span></h2><p class="t" style="margin-top:22px">Malls, business districts and residential communities, delivered inside the developer’s programme.</p></div>
+<div class="rv"><span class="lab"><i>04</i>Projects</span><h2>71 developments,<br><span class="o">Greater Cairo.</span></h2><p class="t" style="margin-top:22px">Malls, business districts and residential communities, delivered inside the developer’s programme.</p></div>
 <div class="fp rv" id="fp"></div>
-<div class="rv" style="margin-top:72px"><span class="lab"><i>04</i>Selected projects</span></div>
+<div class="rv" style="margin-top:72px"><span class="lab"><i>05</i>Selected projects</span></div>
 <div class="cs" id="cs"></div>
 </div></section>
 
@@ -201,7 +209,7 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 </style>
 <section class="ftd" aria-label="Featured project">
 <div class="fph px"><img src="img/feat.jpg" alt="Cairo Festival City Mall atrium" loading="lazy"><span class="mk">Real buildings.<br>Running systems.</span></div>
-<div class="ftx"><div class="rv"><span class="lab"><i>05</i>Featured project</span><h2>Cairo Festival<br>City Mall</h2><p class="t" style="margin-top:22px">A retail destination in New Cairo. Concealed systems for the tenants, extraction for the food outlets and ventilation for everything the visitor never sees.</p><div class="sc"><i>Concealed air conditioning for retail units</i><i>Kitchen extraction for the F&amp;B outlets</i><i>Ventilation for back-of-house and service areas</i></div></div>
+<div class="ftx"><div class="rv"><span class="lab"><i>06</i>Featured project</span><h2>Cairo Festival<br>City Mall</h2><p class="t" style="margin-top:22px">A retail destination in New Cairo. Concealed systems for the tenants, extraction for the food outlets and ventilation for everything the visitor never sees.</p><div class="sc"><i>Concealed air conditioning for retail units</i><i>Kitchen extraction for the F&amp;B outlets</i><i>Ventilation for back-of-house and service areas</i></div></div>
 <a class="rcta" href="#contact"><span>Send us<br>your drawings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18L18 6M8 6h10v10"/></svg></a></div>
 </section>
 
@@ -217,7 +225,7 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 .note{margin-top:46px;padding:26px 30px;background:#fff;display:grid;gap:8px;max-width:820px}.note b{font-weight:800}
 </style>
 <section class="sec light cutR" id="process"><div class="wrap">
-<div class="rv"><span class="lab"><i>06</i>How we work</span><h2>Six steps,<br><span class="o">first call to handover.</span></h2></div>
+<div class="rv"><span class="lab"><i>07</i>How we work</span><h2>Six steps,<br><span class="o">first call to handover.</span></h2></div>
 <div class="rail" id="rail"><i></i></div>
 <div class="ps" id="ps"></div>
 <div class="note rv ntb"><b>The survey is never a formality.</b><span style="color:rgba(18,19,20,.7)">Its depth is set by what the building needs: a restaurant kitchen, a residential tower and a factory are three different studies.</span></div>
@@ -234,20 +242,20 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 @media(min-width:900px){.wy{grid-template-columns:repeat(3,1fr)}.wr{grid-template-columns:repeat(3,1fr)}.eqi{grid-template-columns:320px 1fr;gap:40px}}
 </style>
 <section class="sec" id="why"><div class="wrap">
-<div class="rv"><span class="lab"><i>07</i>Why KINETIX</span><h2>What stands<br><span class="o">behind the work.</span></h2></div>
+<div class="rv"><span class="lab"><i>08</i>Why KINETIX</span><h2>What stands<br><span class="o">behind the work.</span></h2></div>
 <div class="wy">
 <div class="wc rv nt"><span class="n">01</span><b>The study comes first</b><p>No price and no product before the calculations. It is the reason our systems still work years later.</p></div>
 <div class="wc rv nt"><span class="n">02</span><b>Experience</b><p>Concealed systems, ductwork and ventilation in Greater Cairo’s developments for twelve years, in buildings still running on the first installation.</p></div>
 <div class="wc rv nt"><span class="n">03</span><b>On time, without compromise</b><p>We commit to the dates we agree, and we do not buy speed with quality.</p></div>
 </div>
-<div class="rv" style="margin-top:80px"><span class="lab"><i>08</i>Warranty</span><h2 style="font-size:clamp(30px,4vw,54px)">In writing, for years.</h2></div>
+<div class="rv" style="margin-top:80px"><span class="lab"><i>09</i>Warranty</span><h2 style="font-size:clamp(30px,4vw,54px)">In writing, for years.</h2></div>
 <div class="wr">
 <div class="wb rv"><span class="lab">Air conditioning units</span><b>1–5 years</b><p>Five years on Carrier. By brand and model for others.</p></div>
 <div class="wb rv"><span class="lab">Exhaust fans</span><b>1–3 years</b><p>By manufacturer and model.</p></div>
 <div class="wb rv"><span class="lab">Ductwork and installation</span><b>5–10 years</b><p>Our workmanship, stated in the contract.</p></div>
 </div>
 <div class="eq">
-<div class="rv"><span class="lab"><i>09</i>Equipment</span><p class="t" style="margin-top:14px">We are not tied to one manufacturer. Equipment is selected per project from brands we have installed and serviced for years, and every selection is written into the offer.</p></div>
+<div class="rv"><span class="lab"><i>10</i>Equipment</span><p class="t" style="margin-top:14px">We are not tied to one manufacturer. Equipment is selected per project from brands we have installed and serviced for years, and every selection is written into the offer.</p></div>
 <div class="eqi rv"><b>Air conditioning</b><p>Carrier, Midea, LG and Sharp units, selected by capacity, efficiency and the project budget.</p></div>
 <div class="eqi rv"><b>Ventilation</b><p>Fans and blowers from German, Spanish, Turkish and Chinese manufacturers, matched to the duty point of each system.</p></div>
 <div class="eqi rv"><b>Ductwork and insulation</b><p>Galvanised steel, pre-insulated panels and insulation materials to the specification of each project.</p></div>
@@ -267,7 +275,7 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 @media(min-width:900px){.dir{grid-template-columns:repeat(5,1fr);gap:28px}.dg button{pointer-events:none;cursor:default}.dg .ar{display:none}.dg ul{max-height:none}.dir.fold li:nth-child(n+7){display:none}.dall{display:inline-flex}.dall.hide{display:none}}
 </style>
 <section class="sec" id="directory" style="background:var(--sf);border-top:1px solid var(--ln)"><div class="wrap">
-<div class="rv"><span class="lab"><i>10</i>Directory</span><h2 style="font-size:clamp(30px,4vw,54px)">Every development, one index.</h2><p class="t" style="margin-top:18px">The 71 developments where KINETIX systems are installed, by area.</p></div>
+<div class="rv"><span class="lab"><i>11</i>Directory</span><h2 style="font-size:clamp(30px,4vw,54px)">Every development, one index.</h2><p class="t" style="margin-top:18px">The 71 developments where KINETIX systems are installed, by area.</p></div>
 <div class="dir fold" id="dir"></div>
 <button class="btn g dall mg" id="dall" type="button">Show all 71</button>
 </div></section>
@@ -282,7 +290,7 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 @media(min-width:900px){.qb .ph{display:block;clip-path:polygon(90px 0,100% 0,100% 100%,0 100%)}.qs{grid-template-columns:1fr 1fr;max-width:640px}}
 </style>
 <section class="sec qb"><div class="ph px"><img src="img/plan.jpg" alt="" loading="lazy"></div><div class="wrap">
-<div class="rv"><span class="lab"><i>11</i>A word from the chairman</span><p class="q" style="margin-top:20px">The most important system in a building <span class="o">is the one nobody sees.</span></p></div>
+<div class="rv"><span class="lab"><i>12</i>A word from the chairman</span><p class="q" style="margin-top:20px">The most important system in a building <span class="o">is the one nobody sees.</span></p></div>
 <div class="qs rv"><p>A good system is studied properly, sized correctly and installed with care. Everything else follows from that, and nothing replaces it.</p><p>Our responsibility does not end at handover. It runs for the life of the installation, and every contract we sign is written around that.</p></div>
 <div class="who rv"><b>[Chairman name]</b><span>Chairman, KINETIX</span></div>
 </div></section>
@@ -300,7 +308,7 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 @media(min-width:900px){.ct{grid-template-columns:1.1fr .9fr;gap:72px}.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 </style>
 <section class="sec light cutL" id="contact"><div class="wrap">
-<div class="rv"><span class="lab"><i>12</i>Contact</span><h2>Send us<br><span class="o">your drawings.</span></h2><p class="t" style="margin-top:22px">Our engineers come back with a technical opinion, at any stage of the project.</p></div>
+<div class="rv"><span class="lab"><i>13</i>Contact</span><h2>Send us<br><span class="o">your drawings.</span></h2><p class="t" style="margin-top:22px">Our engineers come back with a technical opinion, at any stage of the project.</p></div>
 <div class="ct">
 <form class="fm rv" id="fm" novalidate>
 <div class="two"><label>Name<input id="f_name" name="name" autocomplete="name" required><span class="er">Please add your name.</span></label><label>Company<input id="f_co" name="company" autocomplete="organization"></label></div>
@@ -331,10 +339,12 @@ h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing
 </style>
 <footer class="ft"><div class="wrap">
 <svg class="big" id="big" viewBox="10.6 19.4 686.6 118" aria-hidden="true"></svg>
-<div class="fr"><small>Engineering the perfect flow</small><nav><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav><small>© 2027 KINETIX · Cairo, Egypt</small></div>
+<div class="fr"><small>Engineering the perfect flow</small><nav><a href="#about">About</a><a href="#services">Services</a><a href="products.html">Products</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav><small>© 2027 KINETIX · Cairo, Egypt</small></div>
 </div></footer>
 <a class="wa" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.4c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.2-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6z"/></svg></a>
 
+<script src="catalog.js"></script>
+<script src="kx-shared.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -366,6 +376,8 @@ SV.forEach((s,i)=>{sl.insertAdjacentHTML('beforeend',`<div class="si rv" data-i=
 const imgs=[...sp.querySelectorAll('img')].reverse();
 function pick(i){document.querySelectorAll('.si').forEach(e=>{const on=+e.dataset.i===i;e.classList.toggle('on',on);e.setAttribute('aria-expanded',on)});imgs.forEach((im,k)=>im.classList.toggle('on',k===i));$('#spb').textContent=SV[i][0];$('#spx').textContent=`0${i+1} / 07`;$('#spt').innerHTML=SV[i][3].map(t=>`<i>${t}</i>`).join('')}
 sl.addEventListener('click',e=>{const it=e.target.closest('.si');if(it)pick(+it.dataset.i)});sl.addEventListener('keydown',e=>{const it=e.target.closest('.si');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+it.dataset.i)}});pick(0);
+// ---- products teaser
+const FEAT=['rect-duct','inline-fan','ceiling-diffuser','fsd','glass-wool','ducted-unit'];$('#ptz').innerHTML=FEAT.map(id=>KX_card(KX_byId[id],'rv')).join('');$('#fams').innerHTML=KX_FAM.map(f=>`<a href="products.html#f=${f[0]}">${f[1]} · ${KX_P.filter(p=>p.f===f[0]).length}</a>`).join('');
 // ---- process
 $('#ps').innerHTML=ST.map((s,i)=>`<div class="st rv"><span class="d"></span><div><span class="n">STEP 0${i+1}</span><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join('');
 // ---- projects + directory
