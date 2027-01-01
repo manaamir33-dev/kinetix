@@ -473,20 +473,19 @@ window.KX_P=[
 ];
 
 window.KX_IMG={
- 'rect-duct':[['x/rect-duct-render.png','Straight duct, TDF ends'],['d/rect-duct-1.png','Beaded straight duct, 210 mm bead spacing']],
+ 'rect-duct':[['d/rect-duct-1.png','Beaded straight duct, 210 mm bead spacing']],
  'lined-duct':[['d/lined-duct-1.png','Liner fixing: pins, adhesive and edge channel']],
  'dw-acoustic-duct':[['d/dw-acoustic-duct-1.png','Perforated inner wall, tack-welded, insulation between']],
  'dw-thermal-duct':[['d/dw-thermal-duct-1.png','Solid inner and outer wall, insulation between']],
  'black-steel-duct':[['d/black-steel-duct-1.png','Welded rectangular duct with flange steel angles'],['d/black-steel-duct-2.png','Flange cross joint, gasket and continuous weld'],['d/black-steel-duct-3.png','Welded round duct, flange steel angle']],
- 'black-steel-fittings':[['d/black-steel-fittings-1.png','Round elbow'],['d/black-steel-fittings-2.png','Taper, 22.5° maximum'],['d/black-steel-fittings-3.png','Master bend'],['d/black-steel-fittings-4.png','Drop cheek bend'],['d/black-steel-fittings-5.png','Trousers piece'],['d/black-steel-fittings-6.png','Angled offset, 15° maximum'],['d/black-steel-fittings-7.png','2-way breeches'],['d/black-steel-fittings-8.png','Street and branch'],['d/black-steel-fittings-9.png','Breeches piece']],
- 'duct-fittings':[['x/elbow-transition.png','Radius elbow with transition'],['x/tee.png','Tee'],['x/offset.png','Offset'],['x/r-fitting.png','R-fitting, take-off bend'],['x/split-bend.png','Split bend and wye'],['x/square-throat.png','Square-throat bend with turning vanes'],['d/tee-1.png','Tee dimensions'],['d/offset-1.png','Offset types: angled, mitred, radiused'],['d/r-fitting-1.png','R-fitting dimensions'],['d/split-bend-1.png','Split bend dimensions'],['d/square-throat-1.png','Square-throat bend dimensions']],
- 'radius-bend':[['x/radius-bend-plain.png','Radius bend, plain'],['d/radius-bend-1.png','Splitter vane positions'],['d/radius-bend-2.png','Vane spacing by width, EN 1505'],['d/turning-vanes-1.png','Turning vanes, single and double skin'],['d/vanes-chart.png','Number of splitters by inside radius and width']],
- 'rect-transition':[['x/rect-to-round.png','Rectangular to round'],['x/square-to-round.png','Square to round, spun'],['d/rect-transition-1.png','Reducer: 20° diverging, 30° contracting'],['d/rect-to-round-1.png','Rectangular to round dimensions']],
- 'tap-offs':[['x/take-off-90.png','Take-off 90°'],['x/take-off-round.png','Round take-off, spin-in'],['x/take-off-flanged.png','Round take-off, flanged'],['d/tap-offs-1.png','Take-off 45°, straight tap or clinch lock'],['d/tap-offs-2.png','Take-off 90°, L = 100 mm'],['d/tap-offs-3.png','Round spin-in, L = 85 mm'],['d/tap-offs-4.png','Round flanged, L = 118 mm']],
+ 'black-steel-fittings':[['x/black-steel-fittings-2.png','Offset bend and reducer'],['d/black-steel-fittings-1.png','Round elbow'],['d/black-steel-fittings-2.png','Taper, 22.5° maximum'],['d/black-steel-fittings-3.png','Master bend'],['d/black-steel-fittings-4.png','Drop cheek bend'],['d/black-steel-fittings-5.png','Trousers piece'],['d/black-steel-fittings-6.png','Angled offset, 15° maximum'],['d/black-steel-fittings-7.png','2-way breeches'],['d/black-steel-fittings-8.png','Street and branch'],['d/black-steel-fittings-9.png','Breeches piece']],
+ 'duct-fittings':[['x/tee.png','Tee'],['x/offset.png','Offset'],['x/r-fitting.png','R-fitting, take-off bend'],['x/split-bend.png','Split bend and wye'],['x/square-throat.png','Square-throat bend with turning vanes'],['d/tee-1.png','Tee dimensions'],['d/offset-1.png','Offset types: angled, mitred, radiused'],['d/r-fitting-1.png','R-fitting dimensions'],['d/split-bend-1.png','Split bend dimensions'],['d/square-throat-1.png','Square-throat bend dimensions']],
+ 'radius-bend':[['x/square-throat.png','Square-throat bend with turning vanes'],['d/radius-bend-1.png','Splitter vane positions'],['d/radius-bend-2.png','Vane spacing by width, EN 1505'],['d/turning-vanes-1.png','Turning vanes, single and double skin'],['d/vanes-chart.png','Number of splitters by inside radius and width']],
+ 'rect-transition':[['x/rect-to-round.png','Rectangular to round'],['d/rect-transition-1.png','Reducer: 20° diverging, 30° contracting'],['d/rect-to-round-1.png','Rectangular to round dimensions']],
+ 'tap-offs':[['x/take-off-90.png','Take-off 90°'],['x/take-off-round.png','Round take-offs, spin-in and flanged'],['d/tap-offs-1.png','Take-off 45°, straight tap or clinch lock'],['d/tap-offs-2.png','Take-off 90°, L = 100 mm'],['d/tap-offs-3.png','Round spin-in, L = 85 mm'],['d/tap-offs-4.png','Round flanged, L = 118 mm']],
  'splitter-damper':[['d/splitter-damper-1.png','Blade, piano hinge, ball joint and control rod']],
  'tdf-flange':[['x/corner-cleat.png','Corner piece 30 and cleat'],['x/cleat.png','Cleat'],['x/flange-system.png','Flange joint system, SAF-30'],['d/joints-table.png','Transverse joint types']],
  'flex-connector':[['x/flex-connector.png','Rectangular flexible connector']],
- 'spiral-duct':[['x/spiral-pipes.png','Spiral pipe and plain round sections']],
  'round-tee':[['x/round-wye.png','45° wye']],
  'round-elbow':[['x/round-elbow-45.png','45° adjustable elbow']]
 };
