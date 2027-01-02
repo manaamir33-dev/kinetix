@@ -393,7 +393,7 @@ window.KX_P=[
  sp:[['Blades','Fixed at 45°, 20 mm pitch'],['Sizes','150 × 100 to 1200 × 1200 mm'],['Material','Extruded aluminium'],['Finish','Powder coat RAL 9010 / 9016'],['Options','Opposed-blade damper, filter frame'],['Mounting','Screws or concealed clips']],rel:['return-grille','filter-return','single-deflection','hex-grille']},
 {id:'hex-grille',code:'KX-AO-310',f:'ao',n:'Honeycomb grille',s:'Hexagonal-cell core in an aluminium frame, for high free area on return and transfer duty.',
  q:[['Core','Hexagonal, 15 mm deep'],['Free area','Over 85 %'],['Material','Aluminium']],
- o:'The honeycomb grille offers the highest free area of any return face, which keeps velocity and noise low on large return openings. The cells give a clean, even surface on ceilings and bulkheads.',
+ o:'The honeycomb grille has a free area above 85 %, which keeps velocity and noise low on large return openings. The cells give a clean, even surface on ceilings and bulkheads.',
  ft:['Free area above 85 %','Straight airflow, low noise','Cells removable for cleaning'],
  ap:['Large return openings above ducted units','Ceiling return in malls and lobbies','Transfer openings in walls and doors'],
  sp:[['Core','Aluminium honeycomb, hexagonal cells'],['Depth','15 mm'],['Sizes','300 × 300 to 1200 × 1200 mm'],['Frame','Extruded aluminium'],['Finish','Powder coat RAL 9010 / 9016'],['Options','Filter frame, hinged face']],rel:['return-grille','louvre-return','filter-return','door-grille']},
